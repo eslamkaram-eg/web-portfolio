@@ -1,111 +1,142 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أتمتة سير العمل — Islam</title>
-<meta name="description" content="نماذج أتمتة n8n: تذكير فواتير، ويبهوك بيمنع التكرار، تنظيف شيت، فرز فيد — بأرقام مقاسة.">
-<meta property="og:title" content="أتمتة سير العمل — Islam">
-<meta property="og:description" content="نماذج أتمتة n8n: تذكير فواتير، ويبهوك بيمنع التكرار، تنظيف شيت، فرز فيد — بأرقام مقاسة.">
+<title>Automation — Islam</title>
+<meta name="description" content="n8n workflows with the code behind them: overdue invoice reminders, a webhook sink that drops duplicates and survives failures, sheet cleanup, and a lead filter. Measured before and after.">
+<meta property="og:title" content="Automation — Islam">
+<meta property="og:description" content="n8n workflows with measured results: duplicates dropped, coverage before and after, tests that prove the workflow and the script agree.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://eslamkaram-eg.github.io/web-portfolio/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--teal:#0f766e;--teal2:#14b8a6;--ink:#0d1f1d;--muted:#5d6f6c;--line:#dbe6e4;--bg:#f6faf9;--card:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
-header{background:linear-gradient(135deg,#0f1d1c,#134e4a);color:#fff;padding:40px 20px 34px}
-.wrap{max-width:1000px;margin:0 auto}
-header h1{margin:0;font-size:27px;letter-spacing:-.01em}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#0f1d1c,#134e4a);color:#fff;padding:44px 20px 38px}
+.wrap{max-width:1040px;margin:0 auto}
+header h1{margin:0;font-size:28px;letter-spacing:-.01em}
 header .role{margin:8px 0 0;color:#7dd3c8;font-weight:700;font-size:15px}
-header p{margin:12px 0 0;color:#b7d3cf;max-width:660px;font-size:15px}
+header p{margin:12px 0 0;color:#b7d3cf;max-width:680px;font-size:15px}
 header a{color:#fff}
-main{max-width:1000px;margin:0 auto;padding:24px 20px 10px}
-h2{font-size:19px;margin:26px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#ffd479;border:1px solid #4a3a12;background:#221b08;border-radius:4px;padding:4px 9px;margin-top:14px}
+main{max-width:1040px;margin:0 auto;padding:26px 20px 10px}
+h2{font-size:20px;margin:28px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column}
-.card h3{margin:0 0 6px;font-size:16.5px;line-height:1.5}
+.card h3{margin:0 0 8px;font-size:17px;line-height:1.45}
 .card .kicker{font-size:12px;color:var(--teal);font-weight:700;letter-spacing:.03em;margin-bottom:6px}
 .card p{margin:0 0 10px;color:var(--muted);font-size:14.5px}
-.card ul{margin:0 0 12px;padding-inline-start:18px;color:var(--muted);font-size:14px}
-.card ul li{margin:3px 0}
 .meta{margin:0 0 12px;font-size:12.5px;color:#7d8f8c;font-family:ui-monospace,Consolas,monospace}
 .links{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;margin-top:auto}
 .links a{color:var(--teal);font-weight:700;text-decoration:none;border-bottom:1px solid #bfe0db;padding-bottom:1px}
 .links a:hover{border-color:var(--teal)}
-pre{background:#0f1d1c;color:#d7ece8;border-radius:10px;padding:12px 14px;overflow:auto;font-size:12.5px;line-height:1.6;margin:0 0 12px;direction:ltr;text-align:left}
-footer{max-width:1000px;margin:22px auto 0;padding:18px 20px 40px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+pre{background:#0f1d1c;color:#d7ece8;border-radius:10px;padding:12px 14px;overflow:auto;font-size:12.5px;line-height:1.6;margin:0 0 12px}
+.offer{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.offer ul{margin:0;padding-inline-start:20px;color:var(--muted);font-size:14.5px}
+.offer li{margin:6px 0}
+.offer b{color:var(--ink)}
+footer{max-width:1040px;margin:20px auto 0;padding:18px 20px 40px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
 footer a{color:var(--teal)}
-nav.crumbs{max-width:1000px;margin:0 auto;padding:14px 20px 0;font-size:13.5px}
+nav.crumbs{max-width:1040px;margin:0 auto;padding:14px 20px 0;font-size:13.5px}
 nav.crumbs a{color:var(--teal);text-decoration:none}
 </style>
 </head>
 <body>
-<nav class="crumbs"><a href="../work/">كل التخصصات</a></nav>
+<nav class="crumbs"><a href="../">Portfolio index</a></nav>
 <header>
   <div class="wrap">
-    <h1>أتمتة سير العمل</h1>
-    <p class="role">n8n · Python · JavaScript</p>
-    <p>كل نموذج هنا له سير عمل أو كود ونتيجة مقاسة. الأرقام من تشغيل حقيقي، مش تقديرات.</p>
+    <h1>Automation</h1>
+    <p class="role">n8n workflows · Node and Python behind them · Measured before and after</p>
+    <p>Each item here is a workflow plus the code that computes the same result, and a test that proves the two agree. The numbers under each one are printed by a real run, not estimated for the page.</p>
+    <p><span class="badge">Internal demo work — not client work</span></p>
   </div>
 </header>
 <main>
 
-<h2>نماذج</h2>
+<h2>Workflows</h2>
 <div class="grid">
   <div class="card">
-    <div class="kicker">n8n · مبيعات وفواتير</div>
-    <h3>تذكير الفواتير المتأخرة</h3>
-    <p><b>المدخل:</b> ملف CSV بفواتير وعملاء.<br><b>اللي عملناه:</b> سير عمل بجدولة صباحية، بيحسب التأخير لكل فاتورة، بيرتّب الأكثر تأخرًا، وبيبني رسالة فيها المبلغ والتاريخ وعدد الأيام.<br><b>المخرج:</b> رسائل جاهزة + CSV.</p>
-    <pre>ok  paid invoices are skipped and order is most-late first
-ok  a not-yet-due invoice gets no reminder
-ok  message carries the amount, the date and the days late
+    <div class="kicker">n8n · Invoices</div>
+    <h3>Overdue invoice reminders</h3>
+    <p><b>Input:</b> a CSV of invoices and customers.<br>
+    <b>What it does:</b> a scheduled morning run computes how late each invoice is, sorts the most overdue first, and builds the message with the amount, the due date and the days late. Paid invoices are skipped, and an invoice that is not due yet gets nothing.<br>
+    <b>Output:</b> ready-to-send messages and a CSV.</p>
+    <pre>ok   paid invoices are skipped and order is most-late first
+ok   a not-yet-due invoice gets no reminder
+ok   message carries the amount, the date and the days late
 failures: 0</pre>
-    <p class="meta">n8n workflow + Node · اختبارات: 0 فشل</p>
-    <div class="links"><a href="https://github.com/eslamkaram-eg/invoice-reminders">الكود</a></div>
+    <p class="meta">n8n workflow + Node · 7 tests · 0 failures</p>
+    <div class="links"><a href="https://github.com/eslamkaram-eg/invoice-reminders">Source and tests</a></div>
   </div>
 
   <div class="card">
-    <div class="kicker">n8n · موثوقية</div>
-    <h3>Webhook sink بيمنع التكرار</h3>
-    <p><b>المدخل:</b> 1,100 تسليم ويبهوك فيها 100 تكرار، والخدمة اللي بعدها بتفشل 5% من المرات.<br><b>اللي عملناه:</b> طبقة تمنع التكرار بمفتاح الحدث + إعادة محاولة (4 مرات، تأخير 2 ثانية) + قياس للفرق.<br><b>المخرج:</b> فرق مقاس، مش وعد.</p>
+    <div class="kicker">n8n · Reliability</div>
+    <h3>Webhook sink that refuses duplicates</h3>
+    <p><b>Input:</b> 1,100 webhook deliveries containing 100 duplicates, with the downstream service failing 5% of the time.<br>
+    <b>What it does:</b> a de-duplication key on the event id, a retry with backoff, and a measurement of what changed.<br>
+    <b>Output:</b> a measured difference, not a promise.</p>
     <pre>naive     : rows 1038 · duplicates 89 · coverage 94.9%
 hardened  : rows 1000 · duplicates 0  · coverage 100%
 retried 47 · recovered 45 · lost 0</pre>
-    <p class="meta">n8n workflow + Node harness · 108 مللي ثانية</p>
-    <div class="links"><a href="https://github.com/eslamkaram-eg/webhook-sink">الكود</a></div>
+    <p class="meta">n8n workflow + Node harness · 108 ms per run</p>
+    <div class="links"><a href="https://github.com/eslamkaram-eg/webhook-sink">Source</a></div>
   </div>
 
   <div class="card">
-    <div class="kicker">Python · تنظيف بيانات</div>
-    <h3>تنظيف شيت عملاء وإثبات اللي اتصلّح</h3>
-    <p><b>المدخل:</b> 2,340 صف فيهم نفس العميل مكرر وموبايلات بأربع صيغ وتواريخ بثلاث صيغ.<br><b>اللي عملناه:</b> توحيد الموبايل على صيغة واحدة، تصحيح الإيميل، تحويل التواريخ، وحذف التكرار — مع عدّاد لكل نوع عيب.<br><b>المخرج:</b> شيت نضيف + تقرير.</p>
+    <div class="kicker">Python · Data cleanup</div>
+    <h3>Customer sheet cleanup, with a count of every fault fixed</h3>
+    <p><b>Input:</b> 2,340 rows where the same customer appears twice, phone numbers arrive in four formats and dates in three.<br>
+    <b>What it does:</b> one phone format, corrected email addresses, converted dates, duplicates removed, and a counter for each kind of fault.<br>
+    <b>Output:</b> a clean sheet and a report that proves what was changed.</p>
     <pre>rows_in 2340 · rows_out 2000 · duplicates_removed 340
 phones fixed 1978 · emails 122 · dates 1130 · bad 0
 time 0.049s</pre>
-    <p class="meta">Python · تقرير JSON/HTML</p>
-    <div class="links"><a href="https://github.com/eslamkaram-eg/sheet-doctor">الكود</a></div>
+    <p class="meta">Python · JSON and HTML report</p>
+    <div class="links"><a href="https://github.com/eslamkaram-eg/sheet-doctor">Source</a></div>
   </div>
 
   <div class="card">
-    <div class="kicker">n8n · فرز محتوى</div>
-    <h3>Lead Radar — من فيد مزدحم لقائمة قصيرة</h3>
-    <p><b>المدخل:</b> فيد وظايف عام.<br><b>اللي عملناه:</b> 12 عقدة: جدولة → سحب → توسيع المواضيع → تنظيف HTML → حذف اللي اتشاف قبل كده → تقييم → ترتيب → ملخص.<br><b>المخرج:</b> ملخص مرتب + CSV.</p>
+    <div class="kicker">n8n · Content</div>
+    <h3>Lead radar: from a crowded feed to a short list</h3>
+    <p><b>Input:</b> a public job feed.<br>
+    <b>What it does:</b> twelve nodes: schedule, fetch, expand topics, strip HTML, drop anything already seen, score, sort, summarise.<br>
+    <b>Output:</b> a ranked summary and a CSV.</p>
     <pre>Scanned 13 live topics · new after de-dupe 13 · shown 6</pre>
-    <p class="meta">n8n workflow + سكربت بديل بنفس المنطق</p>
-    <div class="links"><a href="https://github.com/eslamkaram-eg/lead-radar">الكود</a></div>
+    <p class="meta">n8n workflow + a script that repeats the logic</p>
+    <div class="links"><a href="https://github.com/eslamkaram-eg/lead-radar">Source</a></div>
   </div>
 
   <div class="card">
-    <div class="kicker">ويب · عرض تفاعلي</div>
-    <h3>أتمتة طلبات الشحن — demo</h3>
-    <p><b>المدخل:</b> طلب شحن فيه عميل ومنتج ووزن.<br><b>اللي عملناه:</b> شاشة بتشغّل خطوات الأتمتة واحدة واحدة، وبتوقف عند التكرار وعند الخطأ، وبتوضح القرار في كل خطوة.<br><b>المخرج:</b> صفحة تفتح في المتصفح من غير أي تثبيت.</p>
-    <p class="meta">صفحة واحدة · JavaScript · من غير سيرفر</p>
-    <div class="links"><a href="https://eslamkaram-eg.github.io/automation-demo/">تجربة مباشرة</a></div>
+    <div class="kicker">Web · Walkthrough</div>
+    <h3>Shipping order automation, step by step</h3>
+    <p><b>Input:</b> an order with a customer, a product and a weight.<br>
+    <b>What it does:</b> a page that runs the automation one step at a time and stops at the duplicate and at the failure, so the decision at each step is visible instead of hidden inside a black box.<br>
+    <b>Output:</b> one page that opens in a browser with nothing installed.</p>
+    <p class="meta">One page · JavaScript · no server</p>
+    <div class="links"><a href="https://eslamkaram-eg.github.io/automation-demo/">Open the demo</a></div>
   </div>
+</div>
+
+<h2>How the workflows are checked</h2>
+<div class="offer">
+  <ul>
+    <li><b>The workflow and the code are tested against each other.</b> The reminder rules exist twice: once as an n8n Code node and once as a Node script. A test feeds both the same CSV and fails if the messages differ.</li>
+    <li><b>Every run reports its own numbers.</b> Rows in, rows out, duplicates removed, retries, recoveries and losses, and how long it took.</li>
+    <li><b>Failure is part of the test.</b> The webhook sink is run against a downstream service that fails on purpose, because a workflow that has never been run while something was broken has not been tested.</li>
+  </ul>
 </div>
 
 </main>
 <footer>
-  <div class="wrap">كل نموذج هنا له لينك يفتحه أو كود تقرأه. مفيش شغل موصوف من غير دليل. <a href="../">البورتفوليو الرئيسي</a> · <a href="../work/">التخصصات</a></div>
+  <div class="wrap">
+    Internal demo work — not client work. Workflows and code are mine, built to show the standard, with source you can read.
+    <br>Contact: <a href="mailto:eslam.foda@outlook.com">eslam.foda@outlook.com</a>
+    <br><a href="../">Portfolio index</a> · <a href="../work/">Web build</a> · <a href="../testing/">Software testing</a> · <a href="../video-editing/">Video</a>
+  </div>
 </footer>
 </body>
 </html>

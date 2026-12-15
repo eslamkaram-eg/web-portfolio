@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Islam — تطبيقات وأدوات ويب</title>
-<meta name="description" content="أعمال حقيقية شغالة: تطبيقات فواتير وحجز وكتالوج، وأدوات ترجمة وفحص صفحات. الكود مفتوح واللينكات شغالة.">
-<meta property="og:title" content="Islam — تطبيقات وأدوات ويب">
-<meta property="og:description" content="أعمال حقيقية شغالة، بلينكات وكود مفتوح.">
+<title>Islam — web build, automation, testing, video</title>
+<meta name="description" content="Four tracks: web apps built and shipped, n8n automation, software testing with 54 automated tests, and subtitle and video work. Live demos, open source, real numbers.">
+<meta property="og:title" content="Islam — web build, automation, testing, video">
+<meta property="og:description" content="Live demos, open source, real test counts. Four tracks, one page each.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://eslamkaram-eg.github.io/web-portfolio/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -15,13 +15,14 @@
 <style>
 :root{--teal:#0f766e;--teal2:#14b8a6;--ink:#0d1f1d;--muted:#5d6f6c;--line:#dbe6e4;--bg:#f6faf9;--card:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
 header{background:linear-gradient(135deg,#0f1d1c,#134e4a);color:#fff;padding:44px 20px 38px}
 .wrap{max-width:1040px;margin:0 auto}
 header h1{margin:0;font-size:30px;letter-spacing:-.01em}
 header .role{margin:8px 0 0;color:#7dd3c8;font-weight:700}
-header p{margin:12px 0 0;color:#b7d3cf;max-width:640px}
+header p{margin:12px 0 0;color:#b7d3cf;max-width:660px}
 header a{color:#fff}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#ffd479;border:1px solid #4a3a12;background:#221b08;border-radius:4px;padding:4px 9px;margin-top:14px}
 main{max-width:1040px;margin:0 auto;padding:26px 20px 10px}
 h2{font-size:20px;margin:26px 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
@@ -29,13 +30,13 @@ h2{font-size:20px;margin:26px 0 14px}
 .card h3{margin:0 0 6px;font-size:17px}
 .card .kicker{font-size:12px;color:var(--teal);font-weight:700;letter-spacing:.03em;margin-bottom:6px}
 .card p{margin:0 0 12px;color:var(--muted);font-size:14.5px;flex:1}
-.links{display:flex;gap:10px;flex-wrap:wrap;font-size:14px}
+.card .meta{margin:0 0 12px;font-size:12.5px;color:#7d8f8c;font-family:ui-monospace,Consolas,monospace}
+.links{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;margin-top:auto}
 .links a{color:var(--teal);font-weight:700;text-decoration:none;border-bottom:1px solid #bfe0db;padding-bottom:1px}
 .links a:hover{border-color:var(--teal)}
-.certs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.certs li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px}
-.certs b{display:block}
-.certs span{color:var(--muted);font-size:13px}
+.rules{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.rules li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px;color:var(--muted)}
+.rules b{color:var(--ink)}
 footer{max-width:1040px;margin:20px auto 0;padding:18px 20px 40px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
 footer a{color:var(--teal)}
 nav.specialties{background:#0b2a27;border-bottom:1px solid #164e48}
@@ -48,110 +49,83 @@ nav.specialties a:hover{color:#fff;border-color:#7dd3c8}
 <header>
   <div class="wrap">
     <h1>Islam</h1>
-    <p class="role">تطبيقات ويب وأدوات — عربي أولًا، ومن غير اشتراكات</p>
-    <p>كل حاجة هنا شغالة على الإنترنت ولها كود مفتوح تقدر تفتحه وتقرأه قبل ما تتعامل. مفيش شغل موصوف من غير لينك.</p>
+    <p class="role">Web build · Automation · Software testing · Video and subtitles</p>
+    <p>Four tracks, one page each. Everything here runs: a live demo you can click, source you can read, and test counts printed by the test files themselves. No described work without a link.</p>
+    <p><span class="badge">Internal demo work — not client work</span></p>
   </div>
 </header>
 
-<nav class="specialties" aria-label="التخصصات">
+<nav class="specialties" aria-label="Tracks">
   <div class="wrap">
-    <a href="work/">الأعمال حسب التخصص</a>
-    <a href="automation/">أتمتة</a>
-    <a href="video-editing/">مونتاج</a>
-    <a href="subtitles/">سبتايتل</a>
+    <a href="work/">Web build</a>
+    <a href="automation/">Automation</a>
+    <a href="testing/">Software testing</a>
+    <a href="video-editing/">Video</a>
+    <a href="subtitles/">Subtitles</a>
   </div>
 </nav>
 
 <main>
-  <h2>تطبيقات</h2>
+  <h2>The four tracks</h2>
   <div class="grid">
     <div class="card">
-      <div class="kicker">فواتير</div>
-      <h3>فاتورة — استوديو الفواتير وعروض الأسعار</h3>
-      <p>فواتير وعروض أسعار بالعربي: ترقيم تلقائي، خصم لكل سطر، ضريبة، طباعة A4 أو PDF، وكل حاجة بتتحفظ على الجهاز من غير سيرفر.</p>
+      <div class="kicker">Track 1 · Web build</div>
+      <h3>Web apps, built and shipped</h3>
+      <p>Invoicing and quotes, appointment booking, a product catalog that orders through WhatsApp, and an installment tracker. Plain HTML, CSS and JavaScript, no server, data kept in the browser, print-ready A4 layouts.</p>
+      <p class="meta">4 apps · 28 tests on the installment logic</p>
       <div class="links">
-        <a href="https://eslamkaram-eg.github.io/fatoura-invoice-studio/">تجربة مباشرة</a>
-        <a href="https://github.com/eslamkaram-eg/fatoura-invoice-studio">الكود</a>
+        <a href="work/">The track</a>
+        <a href="https://eslamkaram-eg.github.io/fatoura-invoice-studio/">Live app</a>
       </div>
     </div>
+
     <div class="card">
-      <div class="kicker">مواعيد</div>
-      <h3>موعد — نظام حجز المواعيد</h3>
-      <p>خدمات بمددها وأسعارها، مواعيد عمل لكل يوم، منع الحجز المزدوج، قائمة حجوزات، وتأكيد واتساب جاهز لكل حجز.</p>
+      <div class="kicker">Track 2 · Automation</div>
+      <h3>n8n workflows and the code behind them</h3>
+      <p>Overdue invoice reminders with the days-late arithmetic and the message text, a webhook sink that drops duplicates and survives a failing downstream service, sheet cleanup, and feed sorting. Each workflow ships with the Node script that computes the same result, and a test that proves both agree.</p>
+      <p class="meta">n8n · Node · 7 tests on the reminder rules</p>
       <div class="links">
-        <a href="https://eslamkaram-eg.github.io/mawid-booking/">تجربة مباشرة</a>
-        <a href="https://github.com/eslamkaram-eg/mawid-booking">الكود</a>
+        <a href="automation/">The track</a>
+        <a href="https://github.com/eslamkaram-eg/invoice-reminders">Source</a>
       </div>
     </div>
+
     <div class="card">
-      <div class="kicker">بيع</div>
-      <h3>دكان — كتالوج وطلب على واتساب</h3>
-      <p>منتجات بالأقسام وبحث فوري، سلة بعدّادات، رسوم توصيل بحد أدنى وحد شحن مجاني، والطلب بيطلع رسالة واتساب مكتوبة بالكامل.</p>
+      <div class="kicker">Track 3 · Software testing</div>
+      <h3>Test suites and a page audit tool</h3>
+      <p>Fifty-four automated tests across five repositories, and a fourteen-check audit that runs in the terminal and in the browser from one shared rule set. It found a missing social preview on my own live portfolio and an unlabelled date field on my own booking app.</p>
+      <p class="meta">54 tests · 14 checks · 0 failures</p>
       <div class="links">
-        <a href="https://eslamkaram-eg.github.io/dokkan-catalog/">تجربة مباشرة</a>
-        <a href="https://github.com/eslamkaram-eg/dokkan-catalog">الكود</a>
+        <a href="testing/">The track</a>
+        <a href="https://eslamkaram-eg.github.io/page-audit/">Live demo</a>
       </div>
     </div>
+
     <div class="card">
-      <div class="kicker">أقساط</div>
-      <h3>تقسيط — متابعة أقساط العملاء</h3>
-      <p>عقد بجدول أقساط محسوب للقرش، حالة كل قسط (مسدد / متأخر / قريب)، إجماليات المحصّل والمتبقي، طباعة A4، ونسخة احتياطية. ٢٨ اختبار على منطق المواعيد والحسابات.</p>
+      <div class="kicker">Track 4 · Video and subtitles</div>
+      <h3>Subtitles that hold up, short video that renders</h3>
+      <p>A subtitle toolkit for SRT and VTT: shift timing with clamping, split long cues without changing duration, merge, Arabic direction marks, read-speed counts and overlap checks. A command line version and a browser version, plus a rendered short demo clip.</p>
+      <p class="meta">7 tests · SRT and VTT · Arabic RTL handling</p>
       <div class="links">
-        <a href="https://eslamkaram-eg.github.io/taqseet/">تجربة مباشرة</a>
-        <a href="https://github.com/eslamkaram-eg/taqseet">الكود والاختبارات</a>
+        <a href="video-editing/">The track</a>
+        <a href="subtitles/">Subtitles</a>
       </div>
     </div>
   </div>
 
-  <h2>أدوات</h2>
-  <div class="grid">
-    <div class="card">
-      <div class="kicker">ترجمة</div>
-      <h3>Subtitle Toolkit — <bdi>SRT</bdi> و <bdi>VTT</bdi></h3>
-      <p>إزاحة التوقيت، تقسيم المقاطع الطويلة، دمج، علامات اتجاه للعربي، تحويل بين الصيغتين، إحصاء سرعة القراءة، وفحص التداخل. نسخة سطر أوامر ونسخة في المتصفح.</p>
-      <div class="links">
-        <a href="https://eslamkaram-eg.github.io/subtitle-toolkit/">الأداة</a>
-        <a href="https://github.com/eslamkaram-eg/subtitle-toolkit">الكود والاختبارات</a>
-      </div>
-    </div>
-    <div class="card">
-      <div class="kicker">نصوص</div>
-      <h3><bdi>Arabic Text Cleaner</bdi></h3>
-      <p>إزالة التشكيل والتطويل، تحويل الأرقام العربية، تنظيف المسافات والترقيم، وعدّ الكلمات والحروف قبل وبعد.</p>
-      <div class="links">
-        <a href="https://eslamkaram-eg.github.io/arabic-text-cleaner/">الأداة</a>
-        <a href="https://github.com/eslamkaram-eg/arabic-text-cleaner">الكود</a>
-      </div>
-    </div>
-    <div class="card">
-      <div class="kicker">فحص</div>
-      <h3><bdi>Page Audit</bdi></h3>
-      <p>أداة سطر أوامر بتفحص ١٤ حاجة في أي صفحة: العنوان واللغة والاتجاه وalt وlabels والوصف وOpen Graph وحجم الصفحة، وبترجع كود فشل ينفع في CI.</p>
-      <div class="links">
-        <a href="https://github.com/eslamkaram-eg/page-audit">الكود والاختبارات</a>
-      </div>
-    </div>
-    <div class="card">
-      <div class="kicker">أتمتة</div>
-      <h3><bdi>Overdue Invoice Reminders</bdi></h3>
-      <p>أتمتة متأخرات الفواتير: تحسب أيام التأخير، تختار درجة التذكير، وتكتب الرسالة بالعربي. سكربت Node وworkflow جاهز لـn8n بنفس القواعد.</p>
-      <div class="links">
-        <a href="https://github.com/eslamkaram-eg/invoice-reminders">الكود</a>
-      </div>
-    </div>
-  </div>
-
-  <h2>شهادات</h2>
-  <ul class="certs">
-    <li><b>Semrush Academy — AI Search Operating System</b><span>رقم 6e340b1bc2 · صالحة حتى 10 ديسمبر 2027 · <a href="https://static.semrush.com/academy/certificates/6e340b1bc2/eslam-karam_37.pdf">تحقق</a></span></li>
-    <li><b>Semrush Academy — AI PR Toolkit Crash Course</b><span>رقم 00bbc65dc5 · صالحة حتى 10 ديسمبر 2027 · <a href="https://static.semrush.com/academy/certificates/00bbc65dc5/eslam-karam_36.pdf">تحقق</a></span></li>
+  <h2>What every piece has</h2>
+  <ul class="rules">
+    <li><b>A live link.</b> If it is a page or an app, you can open it right now; if it is a tool, there is a browser version or a repository you can run in one command.</li>
+    <li><b>Real numbers.</b> Test counts, row counts, match scores and byte sizes are printed by the code that produced them, not estimated for the page.</li>
+    <li><b>The failure that was found.</b> Where a check caught a real problem in my own work, the page says so and says what changed.</li>
   </ul>
 </main>
 
 <footer>
   <div class="wrap">
-    تطبيقات مبنية بـHTML وCSS وJavaScript، من غير مكتبات ثقيلة ومن غير سيرفر. كل مشروع فيه اختبارات آلية تقدر تشغلها بنفسك من الريبو.
-    <br>للتواصل: <a href="mailto:jamesronaldo4711@gmail.com">jamesronaldo4711@gmail.com</a>
+    Built with HTML, CSS and JavaScript: no heavy frameworks, no server for the apps. Each project carries automated tests you can run yourself from its repository.
+    <br>Contact: <a href="mailto:jamesronaldo4711@gmail.com">jamesronaldo4711@gmail.com</a>
+    <br>Also hold two Semrush Academy certificates (AI Search Operating System, AI PR Toolkit), both valid until 10 December 2027.
   </div>
 </footer>
 </body>

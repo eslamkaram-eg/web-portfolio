@@ -121,6 +121,18 @@ time 0.049s</pre>
   </div>
 </div>
 
+
+<h2>Case study</h2>
+<div class="card">
+  <div class="kicker">Case study · Invoice email to journal entry</div>
+  <h3>From an invoice in the inbox to a balanced entry in the ledger</h3>
+  <p><b>Problem:</b> invoices arrive by email and someone retypes them into the books. Every retype is a chance to post a wrong amount, a wrong account, or the same invoice twice, and nobody notices until the month does not close.</p>
+  <p><b>The flow:</b> five steps, the same ones an n8n workflow would run: read the invoice email, extract the fields, validate them, post a balanced journal entry into the Excel control workbook, and log every rejection. Nothing is typed by hand, and a rejected invoice never reaches the journal.</p>
+  <p><b>Validation before anything is posted:</b> net plus VAT must equal the invoice total; the category must map to a real account in the chart of accounts; the invoice date must fall inside the posting period; the invoice number must not have been posted before; the currency must be one the model handles. After posting, every SUMIFS range grows with the new row, so nothing is left outside the totals.</p>
+  <p class="meta">PDF · 5 validation rules · journal totals and difference cell kept at zero</p>
+  <div class="links"><a href="https://eslamkaram-eg.github.io/work-samples/invoice-intake-case-study.pdf">Download the case study (PDF)</a></div>
+</div>
+
 <h2>How the workflows are checked</h2>
 <div class="offer">
   <ul>

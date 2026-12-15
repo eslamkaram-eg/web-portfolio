@@ -1,118 +1,191 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأعمال حسب التخصص — Islam</title>
-<meta name="description" content="بورتفوليو منفصل لكل تخصص: أتمتة، مونتاج فيديو، سبتايتل وترجمة.">
-<meta property="og:title" content="الأعمال حسب التخصص — Islam">
-<meta property="og:description" content="بورتفوليو منفصل لكل تخصص: أتمتة، مونتاج فيديو، سبتايتل وترجمة.">
+<title>Web design and build — Islam</title>
+<meta name="description" content="Small business web apps built and shipped: invoicing, appointment booking, a catalog that orders through WhatsApp, and an installment tracker. Arabic-first, no server, live demos.">
+<meta property="og:title" content="Web design and build — Islam">
+<meta property="og:description" content="Invoicing, booking, catalog and installments apps: built, shipped, tested, with live demos and source.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://eslamkaram-eg.github.io/web-portfolio/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--teal:#0f766e;--teal2:#14b8a6;--ink:#0d1f1d;--muted:#5d6f6c;--line:#dbe6e4;--bg:#f6faf9;--card:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75}
-header{background:linear-gradient(135deg,#0f1d1c,#134e4a);color:#fff;padding:40px 20px 34px}
-.wrap{max-width:1000px;margin:0 auto}
-header h1{margin:0;font-size:27px;letter-spacing:-.01em}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#0f1d1c,#134e4a);color:#fff;padding:44px 20px 38px}
+.wrap{max-width:1040px;margin:0 auto}
+header h1{margin:0;font-size:28px;letter-spacing:-.01em}
 header .role{margin:8px 0 0;color:#7dd3c8;font-weight:700;font-size:15px}
-header p{margin:12px 0 0;color:#b7d3cf;max-width:660px;font-size:15px}
+header p{margin:12px 0 0;color:#b7d3cf;max-width:680px;font-size:15px}
 header a{color:#fff}
-main{max-width:1000px;margin:0 auto;padding:24px 20px 10px}
-h2{font-size:19px;margin:26px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#ffd479;border:1px solid #4a3a12;background:#221b08;border-radius:4px;padding:4px 9px;margin-top:14px}
+main{max-width:1040px;margin:0 auto;padding:26px 20px 10px}
+h2{font-size:20px;margin:28px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column}
-.card h3{margin:0 0 6px;font-size:16.5px;line-height:1.5}
+.card h3{margin:0 0 8px;font-size:17px;line-height:1.45}
 .card .kicker{font-size:12px;color:var(--teal);font-weight:700;letter-spacing:.03em;margin-bottom:6px}
 .card p{margin:0 0 10px;color:var(--muted);font-size:14.5px}
 .card ul{margin:0 0 12px;padding-inline-start:18px;color:var(--muted);font-size:14px}
-.card ul li{margin:3px 0}
+.card ul li{margin:4px 0}
 .meta{margin:0 0 12px;font-size:12.5px;color:#7d8f8c;font-family:ui-monospace,Consolas,monospace}
 .links{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;margin-top:auto}
 .links a{color:var(--teal);font-weight:700;text-decoration:none;border-bottom:1px solid #bfe0db;padding-bottom:1px}
 .links a:hover{border-color:var(--teal)}
-pre{background:#0f1d1c;color:#d7ece8;border-radius:10px;padding:12px 14px;overflow:auto;font-size:12.5px;line-height:1.6;margin:0 0 12px;direction:ltr;text-align:left}
-footer{max-width:1000px;margin:22px auto 0;padding:18px 20px 40px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+.offer{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.offer ul{margin:0;padding-inline-start:20px;color:var(--muted);font-size:14.5px}
+.offer li{margin:6px 0}
+.offer b{color:var(--ink)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 56px;position:relative;font-size:14.5px;color:var(--muted)}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:13px;width:26px;height:26px;border-radius:50%;background:#0f1d1c;color:#7dd3c8;font-weight:700;font-size:13px;display:grid;place-items:center}
+.steps b{color:var(--ink)}
+pre{background:#0f1d1c;color:#d7ece8;border-radius:10px;padding:12px 14px;overflow:auto;font-size:12.5px;line-height:1.6;margin:0 0 12px}
+footer{max-width:1040px;margin:20px auto 0;padding:18px 20px 40px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
 footer a{color:var(--teal)}
-nav.crumbs{max-width:1000px;margin:0 auto;padding:14px 20px 0;font-size:13.5px}
+nav.crumbs{max-width:1040px;margin:0 auto;padding:14px 20px 0;font-size:13.5px}
 nav.crumbs a{color:var(--teal);text-decoration:none}
 </style>
 </head>
 <body>
-
+<nav class="crumbs"><a href="../">Portfolio index</a></nav>
 <header>
   <div class="wrap">
-    <h1>الأعمال حسب التخصص</h1>
-    <p class="role">8 تخصصات · كل صفحة بتعرض شغل التخصص ده بس</p>
-    <p>بدل صفحة واحدة تقول «بيعمل كل حاجة»، كل تخصص له صفحته ونماذجه ولينكاته.</p>
+    <h1>Web design and build</h1>
+    <p class="role">Small business apps · Arabic-first layouts · No server to pay for</p>
+    <p>Four apps built and running: invoicing, appointment booking, a product catalog that takes orders through WhatsApp, and an installment tracker. Each one is a working link, an open repository, and a list of what it actually does. Nothing here is a mockup.</p>
+    <p><span class="badge">Internal demo work — not client work</span></p>
   </div>
 </header>
 <main>
 
-<h2>التخصصات</h2>
+<h2>Built and live</h2>
 <div class="grid">
   <div class="card">
-    <div class="kicker">أتمتة</div>
-    <h3>أتمتة سير العمل — n8n</h3>
-    <p>سير عمل بيكلّم API، بينضّف البيانات، بيمنع التكرار، وبيحاول تاني لما الخدمة تفشل — مع قياس للفرق قبل وبعد.</p>
-    <p class="meta">5 نماذج · 3 منها بكود واختبارات</p>
-    <div class="links"><a href="../automation/">النماذج</a></div>
+    <div class="kicker">Invoicing</div>
+    <h3>Invoice and quote studio</h3>
+    <p><b>Problem:</b> invoices and quotes typed by hand in a word processor, with numbering and totals redone every time.</p>
+    <ul>
+      <li>Automatic numbering for invoices and quotes</li>
+      <li>Discount per line, then tax on the total</li>
+      <li>Print layout on A4, or save as PDF from the browser</li>
+      <li>Everything saved in the browser: no server, no monthly bill</li>
+    </ul>
+    <p class="meta">HTML · CSS · JavaScript · no dependencies</p>
+    <div class="links">
+      <a href="https://eslamkaram-eg.github.io/fatoura-invoice-studio/">Open the app</a>
+      <a href="https://github.com/eslamkaram-eg/fatoura-invoice-studio">Source</a>
+    </div>
   </div>
+
   <div class="card">
-    <div class="kicker">فيديو</div>
-    <h3>مونتاج فيديو</h3>
-    <p>فيديوهات منشورة على قنوات حقيقية: قص، ترتيب مشاهد، صوت، وكابشن. اللينك بيفتح الفيديو نفسه مش صورة منه.</p>
-    <p class="meta">6 فيديوهات منشورة · 4 قنوات</p>
-    <div class="links"><a href="../video-editing/">النماذج</a></div>
+    <div class="kicker">Booking</div>
+    <h3>Appointment booking</h3>
+    <p><b>Problem:</b> appointments booked over the phone, double bookings, and reminders written by hand.</p>
+    <ul>
+      <li>Services with their own duration and price</li>
+      <li>Working hours per day of the week</li>
+      <li>A slot already taken cannot be booked twice</li>
+      <li>A bookings list, and a ready WhatsApp confirmation per booking</li>
+    </ul>
+    <p class="meta">Live app · keyboard reachable · RTL layout</p>
+    <div class="links">
+      <a href="https://eslamkaram-eg.github.io/mawid-booking/">Open the app</a>
+      <a href="https://github.com/eslamkaram-eg/mawid-booking">Source</a>
+    </div>
   </div>
+
   <div class="card">
-    <div class="kicker">سبتايتل</div>
-    <h3>سبتايتل وترجمة</h3>
-    <p>أداة SRT/VTT بتصلّح التوقيت والتقسيم واتجاه العربي، وبتقيس سرعة القراءة قبل التسليم.</p>
-    <p class="meta">أداة شغالة + 20 اختبار · مخرجات حقيقية</p>
-    <div class="links"><a href="../subtitles/">النماذج</a></div>
+    <div class="kicker">Catalog and orders</div>
+    <h3>Product catalog that orders through WhatsApp</h3>
+    <p><b>Problem:</b> a shop posting products on social media and answering the same questions in DMs.</p>
+    <ul>
+      <li>Products by category, with instant search</li>
+      <li>Cart with quantities and a running total</li>
+      <li>Delivery fee with a minimum order and a free-delivery threshold</li>
+      <li>The order leaves as a fully written WhatsApp message</li>
+    </ul>
+    <p class="meta">No checkout to pay for · works on a phone first</p>
+    <div class="links">
+      <a href="https://eslamkaram-eg.github.io/dokkan-catalog/">Open the app</a>
+      <a href="https://github.com/eslamkaram-eg/dokkan-catalog">Source</a>
+    </div>
   </div>
+
   <div class="card">
-    <div class="kicker">بيانات</div>
-    <h3>تدقيق وتنسيق بيانات</h3>
-    <p>شيت عملاء فوضوي (465 صف) بيتنضّف بسكربت، مع تقرير بيعدّ كل عيب اتصلّح وملف قبل/بعد.</p>
-    <p class="meta">465 → 420 صف · 45 تكرار · 0 عيب فاضل</p>
-    <div class="links"><a href="../data-cleaning/">النماذج</a></div>
-  </div>
-  <div class="card">
-    <div class="kicker">شات بوت</div>
-    <h3>قاعدة معرفة بـ n8n</h3>
-    <p>مساعد بيجاوب من مستندات، مع فيديو 42 ثانية ودرجة تطابق ومصدر مكتوب تحت كل جواب.</p>
-    <p class="meta">4 مستندات · 4 أسئلة · سير عمل منشور</p>
-    <div class="links"><a href="../kb-bot/">النماذج</a></div>
-  </div>
-  <div class="card">
-    <div class="kicker">محتوى</div>
-    <h3>إعادة استخدام محتوى</h3>
-    <p>من حلقة يوتيوب واحدة: مقال SEO 619 كلمة + show notes + 5 ملخصات سوشيال.</p>
-    <p class="meta">3 مخرجات · مصادر مكتوبة</p>
-    <div class="links"><a href="../content-repurposing/">النماذج</a></div>
-  </div>
-  <div class="card">
-    <div class="kicker">عرض</div>
-    <h3>عرض تقديمي</h3>
-    <p>pitch deck 10 سلايدات لمنتج فاتورة، PDF جاهز + صور السلايدات، من غير أي سعر مخترع.</p>
-    <p class="meta">10 سلايدات · PDF · 16:9</p>
-    <div class="links"><a href="../pitch-deck/">النماذج</a></div>
-  </div>
-  <div class="card">
-    <div class="kicker">بحوث</div>
-    <h3>بحوث وليدز B2B</h3>
-    <p>25 شركة في الرياض بمعلومات تواصل متحققة من مواقعها، وكل صف معاه رابط الصفحة وتاريخ الفحص.</p>
-    <p class="meta">25 شركة · 23 بتليفون · صفر بيانات شخصية</p>
-    <div class="links"><a href="../b2b-leads/">النماذج</a></div>
+    <div class="kicker">Installments</div>
+    <h3>Customer installment tracker</h3>
+    <p><b>Problem:</b> installment contracts kept on paper: who paid, who is late, and how much is left.</p>
+    <ul>
+      <li>A schedule calculated to the last piaster, including the rounding on the final installment</li>
+      <li>Status per installment: paid, late, due soon</li>
+      <li>Totals collected and remaining, per contract</li>
+      <li>A4 print, and a backup file you can reload</li>
+    </ul>
+    <pre>ok   a complete contract has no errors
+ok   the last installment absorbs the rounding
+28 passed, 0 failed</pre>
+    <div class="links">
+      <a href="https://eslamkaram-eg.github.io/taqseet/">Open the app</a>
+      <a href="https://github.com/eslamkaram-eg/taqseet">Source and tests</a>
+    </div>
   </div>
 </div>
 
+<h2>What a build includes</h2>
+<div class="offer">
+  <ul>
+    <li><b>One page or one small app,</b> built to the job in front of it, not a template with the text swapped.</li>
+    <li><b>Arabic done properly:</b> right-to-left layout, Arabic numerals where they belong, and no font that breaks the letter joins.</li>
+    <li><b>A phone first.</b> Checked at 390px wide before it is called finished.</li>
+    <li><b>An accessibility and SEO check</b> with the audit tool below: title, language, direction, image alt text, form labels, heading order, social preview.</li>
+    <li><b>Handover:</b> the source, the repository, and how to change the text and the prices yourself.</li>
+  </ul>
+</div>
+
+<h2>Two tools that set the standard</h2>
+<div class="grid">
+  <div class="card">
+    <div class="kicker">Tool</div>
+    <h3>Page audit</h3>
+    <p>Fourteen checks on any page: title length, <code>lang</code>, <code>dir</code>, viewport, a single <code>h1</code>, heading order, image alt text, form labels, button names, link text, meta description, Open Graph tags, charset and page size. Runs in the terminal and in the browser from the same rules.</p>
+    <p class="meta">14 checks · 7 tests · found real faults on my own pages</p>
+    <div class="links">
+      <a href="https://eslamkaram-eg.github.io/page-audit/">Live demo</a>
+      <a href="../testing/">How it is tested</a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="kicker">Tool</div>
+    <h3>Arabic text cleaner</h3>
+    <p>Removes tashkeel and tatweel, converts Arabic-Indic digits, fixes spacing around punctuation, and counts words and characters before and after. Written because Arabic text pasted from three sources never matches.</p>
+    <p class="meta">5 tests · before and after counts shown</p>
+    <div class="links">
+      <a href="https://eslamkaram-eg.github.io/arabic-text-cleaner/">Open the tool</a>
+      <a href="https://github.com/eslamkaram-eg/arabic-text-cleaner">Source</a>
+    </div>
+  </div>
+</div>
+
+<h2>How a build runs</h2>
+<ol class="steps">
+  <li><b>Scope in one conversation.</b> What the page or app has to do, who uses it, and what it replaces. Written down before anything is built.</li>
+  <li><b>Build the smallest complete version.</b> Every screen working with real content, not placeholder text waiting for the real thing.</li>
+  <li><b>Check it, then show the check.</b> Phone width, keyboard only, the fourteen-point audit, and automated tests where there is logic to test.</li>
+  <li><b>Hand over and stay reachable.</b> Repository, source, and the changes you can make yourself without me.</li>
+</ol>
 
 </main>
 <footer>
-  <div class="wrap">كل نموذج هنا له لينك يفتحه أو كود تقرأه. مفيش شغل موصوف من غير دليل. <a href="../">البورتفوليو الرئيسي</a> · <a href="../work/">التخصصات</a></div>
+  <div class="wrap">
+    Internal demo work — not client work. The apps above are mine, built to show the standard, with live links and open source.
+    <br>Contact: <a href="mailto:jamesronaldo4711@gmail.com">jamesronaldo4711@gmail.com</a>
+    <br><a href="../">Portfolio index</a> · <a href="../automation/">Automation</a> · <a href="../testing/">Software testing</a> · <a href="../video-editing/">Video</a>
+  </div>
 </footer>
 </body>
 </html>

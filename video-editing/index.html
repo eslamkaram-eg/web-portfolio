@@ -37,6 +37,8 @@ h2{font-size:21px;margin:0}
 .offer li{margin:8px 0}
 .offer b{color:var(--ink)}
 h2.sec{margin:34px 0 12px}
+.clip{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block;background:#0d1f1d;margin-bottom:12px}
+.clip.vertical{aspect-ratio:4/5}
 footer{max-width:1040px;margin:24px auto 0;padding:18px 20px 40px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
 footer a{color:var(--teal)}
 nav.crumbs{max-width:1040px;margin:0 auto;padding:14px 20px 0;font-size:13.5px}
@@ -201,6 +203,61 @@ nav.crumbs a{color:var(--teal);text-decoration:none}
     </article>
   </div>
 </section>
+
+<h2 class="sec">موشن بالكود</h2>
+<p class="intro">خمس قطع مختلفة، كل واحدة مبنية بالكود لا بأداة مونتاج: الإطار يُحسب ويُرسم ويُصدَّر آليًا، فالتعديل سطر لا إعادة عمل. كل القطع صامتة، والنص العربي فصحى، ولا يوجد حرف غير عربي على الشاشة.</p>
+
+<div class="grid">
+  <article class="card">
+    <video class="clip" controls preload="none" playsinline poster="assets/01-poster.jpg">
+      <source src="assets/01-intro.mp4" type="video/mp4">
+    </video>
+    <h3>إنترو قناة</h3>
+    <p class="meta">٧ ثوانٍ · ١٩٢٠×١٠٨٠ · صامت</p>
+    <p class="chan-desc" style="margin:0">الاسم يظهر بكشف من اليمين، وخط يُرسم تحت العنوان، واللون يتغير مع القناة. المدة والاسم واللون ثلاثة حقول، فيصلح لكل قناة دون إعادة بناء.</p>
+  </article>
+
+  <article class="card">
+    <video class="clip" controls preload="none" playsinline poster="assets/02-poster.jpg">
+      <source src="assets/02-chart.mp4" type="video/mp4">
+    </video>
+    <h3>رسم بياني متحرك</h3>
+    <p class="meta">١٣ ثانية · ١٩٢٠×١٠٨٠ · صامت</p>
+    <p class="chan-desc" style="margin:0">أعمدة تنمو من اليمين إلى اليسار، لأن العربية تُقرأ من اليمين. الأرقام من تقارير قنواتنا للأسبوع من ٩ إلى ١٦ ديسمبر: ثلاثون مقطعًا في نور الأنبياء، وستة وعشرون في أسطورة النيل، وخمسة وعشرون في حكاوي مصرية، وثمانية في حدوتة وسؤال.</p>
+  </article>
+
+  <article class="card">
+    <video class="clip" controls preload="none" playsinline poster="assets/03-poster.jpg">
+      <source src="assets/03-subs.mp4" type="video/mp4">
+    </video>
+    <h3>ترجمة محروقة على الصورة</h3>
+    <p class="meta">١٥ ثانية · ١٩٢٠×١٠٨٠ · صامت</p>
+    <p class="chan-desc" style="margin:0">النص محروق داخل الصورة، لا طبقة منفصلة. لكل كلمة وقتها، والكلمة المنطوقة تُلوَّن وحدها، والسطر يخرج قبل أن يدخل الذي بعده.</p>
+  </article>
+
+  <article class="card">
+    <video class="clip vertical" controls preload="none" playsinline poster="assets/04-poster.jpg">
+      <source src="assets/04-price.mp4" type="video/mp4">
+    </video>
+    <h3>كارت سعر</h3>
+    <p class="meta">٩ ثوانٍ · ١٠٨٠×١٣٥٠ · صامت</p>
+    <p class="chan-desc" style="margin:0">الكارت يدخل، ثم يظهر السعر، ثم تظهر بنوده واحدًا بعد الآخر، ثم لمعة تمر على السطح. لا رقم على الكارت: السعر يُحدَّد حسب حجم الملف، ويُثبَّت قبل بدء العمل لا بعده.</p>
+  </article>
+
+  <article class="card">
+    <video class="clip" controls preload="none" playsinline poster="assets/05-poster.jpg">
+      <source src="assets/05-sting.mp4" type="video/mp4">
+    </video>
+    <h3>شعار متحرك</h3>
+    <p class="meta">٥ ثوانٍ · ١٩٢٠×١٠٨٠ · صامت</p>
+    <p class="chan-desc" style="margin:0">العلامة تُبنى خطًّا بعد خط: الورقة تصعد، وسطورها تُرسم، ثم تُطبع علامة الصح، ثم يصعد الاسم من تحت الكادر. بلا نص إنجليزي وبلا موسيقى.</p>
+  </article>
+</div>
+
+<div class="offer">
+  <p style="margin:0 0 8px"><b>لماذا الكود:</b> القطعة الواحدة تُعاد بأي مقاس وأي لون في دقائق، والملف النهائي يُصدَّر مباشرة بلا تصدير يدوي. مدة الرندر لكل قطعة أقل من دقيقتين على معالج واحد، وبلا أي رصيد في أداة خارجية.</p>
+  <p style="margin:0;font-size:14px;color:var(--muted)">ملاحظة أمانة: هذه قطع مصنوعة لهذا البورتفوليو، وليست أعمالًا لعملاء، ولم يدفع فيها أحد. بيانات الرسم البياني من تقارير قنواتنا الداخلية.</p>
+</div>
 
 <h2 class="sec">ما يغطيه العمل</h2>
 <div class="offer">

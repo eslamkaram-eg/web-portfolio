@@ -1,155 +1,139 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Software testing — Islam</title>
-<meta name="description" content="Test suites and a page audit tool: 54 automated tests across five projects, 14 accessibility and SEO checks, and the failures they found on live pages.">
-<meta property="og:title" content="Software testing — Islam">
-<meta property="og:description" content="54 automated tests across five projects, a 14-check page audit tool, and the failures they found on live pages.">
+<title>اختبار البرمجيات — إسلام كرم</title>
+<meta name="description" content="مجموعات اختبار آلية وأداة فحص صفحات من أربعة عشر بندًا، مع مستندات خطة وتقرير عيوب وملخص اختبار وتقرير اختبار واجهات.">
+<meta property="og:title" content="اختبار البرمجيات — إسلام كرم">
+<meta property="og:description" content="مجموعات اختبار آلية وأداة فحص صفحات من أربعة عشر بندًا، مع مستندات خطة وتقرير عيوب وملخص اختبار وتقرير اختبار واجهات.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://eslamkaram-eg.github.io/web-portfolio/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="ar_AR">
 <style>
-:root{--teal:#0f766e;--teal2:#14b8a6;--ink:#0d1f1d;--muted:#5d6f6c;--line:#dbe6e4;--bg:#f6faf9;--card:#fff}
+:root{--teal:#0f766e;--ink:#0d1f1d;--muted:#5d6f6c;--line:#dbe6e4;--bg:#f6faf9;--card:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
-header{background:linear-gradient(135deg,#0f1d1c,#134e4a);color:#fff;padding:40px 20px 34px}
-.wrap{max-width:1000px;margin:0 auto}
-header h1{margin:0;font-size:27px;letter-spacing:-.01em}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;line-height:1.85}
+header{background:linear-gradient(135deg,#0f1d1c,#134e4a);color:#fff;padding:44px 20px 38px}
+.wrap{max-width:1040px;margin:0 auto}
+header h1{margin:0;font-size:30px}
 header .role{margin:8px 0 0;color:#7dd3c8;font-weight:700;font-size:15px}
-header p{margin:12px 0 0;color:#b7d3cf;max-width:680px;font-size:15px}
-header a{color:#fff}
-main{max-width:1000px;margin:0 auto;padding:24px 20px 10px}
-h2{font-size:19px;margin:26px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column}
-.card h3{margin:0 0 6px;font-size:16.5px;line-height:1.5}
-.card .kicker{font-size:12px;color:var(--teal);font-weight:700;letter-spacing:.03em;margin-bottom:6px}
-.card p{margin:0 0 10px;color:var(--muted);font-size:14.5px}
-.card ul{margin:0 0 12px;padding-inline-start:18px;color:var(--muted);font-size:14px}
-.card ul li{margin:3px 0}
-.meta{margin:0 0 12px;font-size:12.5px;color:#7d8f8c;font-family:ui-monospace,Consolas,monospace}
+header p{margin:12px 0 0;color:#b7d3cf;max-width:720px;font-size:15.5px}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:#ffd479;border:1px solid #4a3a12;background:#221b08;border-radius:4px;padding:5px 10px;margin-top:16px}
+main{max-width:1040px;margin:0 auto;padding:26px 20px 10px}
+h2{font-size:21px;margin:0}
+.chan{margin:30px 0 6px}
+.chan-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px}
+.chan-link{color:var(--teal);font-weight:700;text-decoration:none;font-size:13.5px;border-bottom:1px solid #bfe0db}
+.chan-desc{color:var(--muted);font-size:14.5px;margin:10px 0 14px;max-width:820px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column}
+.card h3{margin:0 0 6px;font-size:16.5px;line-height:1.6;font-weight:700}
+.meta{margin:0 0 12px;font-size:12.5px;color:#7d8f8c}
 .links{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;margin-top:auto}
 .links a{color:var(--teal);font-weight:700;text-decoration:none;border-bottom:1px solid #bfe0db;padding-bottom:1px}
-.links a:hover{border-color:var(--teal)}
-pre{background:#0f1d1c;color:#d7ece8;border-radius:10px;padding:12px 14px;overflow:auto;font-size:12.5px;line-height:1.6;margin:0 0 12px;direction:ltr;text-align:left}
-table{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 6px}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
-th{font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;color:#7d8f8c}
-td.n{font-family:ui-monospace,Consolas,monospace}
-.badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#8a6d1f;background:#fdf3d6;border:1px solid #efdca6;border-radius:4px;padding:3px 8px}
-footer{max-width:1000px;margin:22px auto 0;padding:18px 20px 40px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+.offer{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
+.offer ul{margin:0;padding-inline-start:22px;color:var(--muted);font-size:15px}
+.offer li{margin:8px 0}
+.offer b{color:var(--ink)}
+h2.sec{margin:34px 0 12px}
+footer{max-width:1040px;margin:24px auto 0;padding:18px 20px 40px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
 footer a{color:var(--teal)}
-nav.crumbs{max-width:1000px;margin:0 auto;padding:14px 20px 0;font-size:13.5px}
+nav.crumbs{max-width:1040px;margin:0 auto;padding:14px 20px 0;font-size:13.5px}
 nav.crumbs a{color:var(--teal);text-decoration:none}
-.note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal2);border-radius:10px;padding:14px 16px;font-size:14.5px;color:var(--muted);margin:0 0 14px}
-.note b{color:var(--ink)}
+.intro{color:var(--muted);font-size:15px;margin:0 0 6px}
+
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:6px 0 4px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;font-size:14.5px;vertical-align:top}
+th{background:#eef6f4;font-size:13px;color:var(--ink)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+pre{background:#0f1d1c;color:#d7ece8;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.7;overflow-x:auto;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace}
+pre b{color:#7dd3c8;font-weight:400}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--teal);background:#e6f4f1;border:1px solid #cfe8e3;border-radius:999px;padding:2px 9px;margin:0 0 8px}
 </style>
 </head>
 <body>
-<nav class="crumbs"><a href="../work/">All tracks</a></nav>
+<nav class="crumbs"><a href="../">فهرس البورتفوليو</a></nav>
 <header>
   <div class="wrap">
-    <h1>Software testing</h1>
-    <p class="role">Test suites · Regression checks · Accessibility and SEO audit</p>
-    <p>Every item here is code that runs. The counts below are printed by the test files in each repository, not estimates, and the failures listed are ones the checks found on live pages, including my own.</p>
-    <p><span class="badge">Internal demo work — not client work</span></p>
+    <h1>اختبار البرمجيات</h1>
+    <p class="role">مجموعات اختبار · فحوص انحدار · فحص الوصول ومحركات البحث</p>
+    <p>كل بند هنا كود يعمل. الأعداد أدناه تطبعها ملفات الاختبار في كل مستودع، ولا تُقدَّر، والإخفاقات المذكورة هي ما كشفته الفحوص في صفحات حية، ومنها صفحاتي.</p>
+    <p><span class="badge">عمل تجريبي داخلي — وليس أعمالًا لعملاء</span></p>
   </div>
 </header>
 <main>
-
-<h2>What I run</h2>
+<h2 class="sec">ما أشغّله</h2>
 <table>
-  <tr><th>Project</th><th>What the tests cover</th><th>Tests</th><th>Result</th></tr>
-  <tr><td>page-audit</td><td>Fourteen markup, accessibility and SEO rules; clean and broken fixtures; the command line tool and the browser demo share one rule set</td><td class="n">7</td><td class="n">0 failures</td></tr>
-  <tr><td>taqseet (installment contracts)</td><td>Contract validation: missing fields, negative and zero amounts, date order, rounding on the last installment, summary totals</td><td class="n">28</td><td class="n">0 failures</td></tr>
-  <tr><td>invoice-reminders</td><td>Overdue arithmetic, ordering by days late, paid invoices skipped, message text, CSV quoting</td><td class="n">7</td><td class="n">0 failures</td></tr>
-  <tr><td>subs (subtitle timing)</td><td>Shift with clamping at zero, splitting a cue without changing duration, Arabic-only marks, RTL detection</td><td class="n">7</td><td class="n">0 failures</td></tr>
-  <tr><td>arabic-text</td><td>Tashkeel removal, tatweel, Arabic-Indic digits, punctuation spacing, trimming</td><td class="n">5</td><td class="n">0 failures</td></tr>
+<thead><tr><th>المشروع</th><th>ما تغطيه الاختبارات</th><th>عددها</th><th>النتيجة</th></tr></thead>
+<tbody><tr><td>page-audit</td><td>أربعة عشر بندًا في الترميز والوصول ومحركات البحث؛ حالات سليمة وحالات معطلة عمدًا؛ أداة الطرفية ونموذج المتصفح يتشاركان مجموعة القواعد نفسها</td><td class="num">7</td><td class="num">0 إخفاق</td></tr><tr><td>taqseet (عقود الأقساط)</td><td>التحقق من العقد: حقول ناقصة، ومبالغ سالبة أو صفرية، وترتيب التواريخ، والتقريب في القسط الأخير، وإجماليات الملخص</td><td class="num">28</td><td class="num">0 إخفاق</td></tr><tr><td>invoice-reminders</td><td>حساب التأخير، والترتيب بأيام التأخير، واستبعاد الفواتير المدفوعة، ونص الرسالة، وعلامات الاقتباس في CSV</td><td class="num">7</td><td class="num">0 إخفاق</td></tr><tr><td>subs (توقيت النصوص)</td><td>الإزاحة مع التثبيت عند الصفر، وتقسيم الكيو دون تغيير المدة، والعلامات العربية وحدها، وكشف الاتجاه من اليمين إلى اليسار</td><td class="num">7</td><td class="num">0 إخفاق</td></tr><tr><td>arabic-text</td><td>إزالة التشكيل، والتطويل، والأرقام الهندية، والمسافات حول الترقيم، والتقليم</td><td class="num">5</td><td class="num">0 إخفاق</td></tr></tbody>
 </table>
-<p class="meta">54 tests across five repositories. Each one runs with a single command and no test framework install.</p>
+<p class="meta" style="margin-top:8px">54 اختبارًا في خمسة مستودعات. كل واحد يعمل بأمر واحد وبلا تثبيت أي إطار اختبار.</p>
 
-<h2>Page audit — fourteen checks, in the terminal and in the browser</h2>
+<h2 class="sec">فحص الصفحة — أربعة عشر بندًا في الطرفية وفي المتصفح</h2>
 <div class="grid">
-  <div class="card">
-    <div class="kicker">Tool · CLI + browser</div>
-    <h3>Page audit</h3>
-    <p><b>Input:</b> a URL on the command line, or a page's HTML pasted into the browser demo.<br>
-    <b>What it does:</b> fourteen pass or fail checks — title length, <code>lang</code>, <code>dir</code>, viewport, one <code>h1</code>, heading order, image alt text, input labels, button names, link text, meta description, Open Graph tags, charset, page size. Critical rules fail the run and set exit code 1, so it drops into CI.<br>
-    <b>Output:</b> one line per failure with the reason, plus the counts.</p>
-    <pre>$ node audit.mjs https://eslamkaram-eg.github.io/web-portfolio/
-  14/14 checks passed — 0 critical, 0 warnings
-  clean</pre>
-    <p class="meta">14 rules · 7 tests · no dependencies</p>
-    <div class="links">
-      <a href="https://eslamkaram-eg.github.io/page-audit/">Live demo</a>
-      <a href="https://github.com/eslamkaram-eg/page-audit">Source</a>
-    </div>
-  </div>
+    <article class="card">
+      <div class="kicker">أداة · سطر أوامر ومتصفح</div>
+      <h3>فحص الصفحة</h3>
+<p><b>المدخل:</b> رابط في سطر الأوامر، أو كود صفحة يُلصق في نموذج المتصفح.</p><p><b>ما يفعله:</b> أربعة عشر بندًا ينجح أو يفشل: طول العنوان، واللغة، والاتجاه، وإعداد العرض، وعنوان h1 واحد، وترتيب العناوين، والنص البديل للصور، وتسميات الحقول، وأسماء الأزرار، ونص الروابط، ووصف الصفحة، ووسوم Open Graph، والترميز، وحجم الصفحة. القواعد الحرجة تُفشل التشغيل وتضبط رمز الخروج 1، فتدخل الأداة في التكامل المستمر.</p><p><b>المخرج:</b> سطر لكل إخفاق مع سببه، ومع الأعداد.</p><pre>$ node audit.mjs https://eslamkaram-eg.github.io/web-portfolio/
+14/14 checks passed — 0 critical, 0 warnings</pre>      <p class="meta">14 قاعدة · 7 اختبارات · بلا اعتماديات</p>
+      <div class="links"><a href="https://eslamkaram-eg.github.io/page-audit/">نموذج حي</a> <a href="https://github.com/eslamkaram-eg/page-audit">الكود</a></div>
+    </article>
+</div>
 
-  <div class="card">
-    <div class="kicker">Finding · my own live site</div>
-    <h3>What it caught</h3>
-    <p>Run against my own portfolio it scored 13 of 14: the page had no <code>og:image</code>, so a shared link showed a bare URL instead of a card. I added a 1200×630 preview image and the tags around it, then re-ran the same command.</p>
-    <pre>before:  13/14 — warn og: Without og:title and og:image
-         a shared link shows a bare URL.
+<h2 class="sec">ما كشفه الفحص في موقعي الحي</h2>
+<div class="offer">
+  <p style="margin:0 0 10px;color:var(--muted);font-size:15px">عند تشغيله على بورتفوليو الخاص بي سجّل 13 من 14: كانت الصفحة بلا <code>og:image</code>، فالرابط المشارَك يظهر عنوانًا عاريًا بلا بطاقة. أضفت صورة معاينة بمقاس 1200×630 والوسوم المحيطة بها، ثم أعدت تشغيل الأمر نفسه.</p>
+  <pre>before:  13/14 — warn og: Without og:title and og:image
+a shared link shows a bare URL.
 after :  14/14 checks passed — 0 critical, 0 warnings</pre>
-    <p>On a booking app of mine the same tool reports one critical failure: the date field is a bare <code>input type="date"</code> with no label, so a screen reader announces an unlabelled date control.</p>
-    <p class="meta">Both found by the same command, on live URLs</p>
-    <div class="links"><a href="https://eslamkaram-eg.github.io/mawid-booking/">The app with the failure</a></div>
-  </div>
+  <p style="margin:10px 0 0;color:var(--muted);font-size:15px">وعلى تطبيق حجز لي يسجّل الأمر نفسه إخفاقًا حرجًا واحدًا: حقل التاريخ عنصر <code>input type="date"</code> بلا تسمية، فيعلن قارئ الشاشة عن حقل تاريخ بلا اسم.</p>
+  <p class="meta" style="margin:10px 0 0">الاثنان بالأمر نفسه، على روابط حية</p>
 </div>
 
-
-<h2>Sample documents</h2>
+<h2 class="sec">نماذج مستندات</h2>
 <div class="grid">
-  <div class="card">
-    <div class="kicker">Document · QA-TP-ALK-001</div>
-    <h3>Test plan</h3>
-    <p>The plan written before the testing: objective, what is in scope and what is out, the nine areas with the method for each, the evidence captured per area, the environment, and the limitations stated instead of glossed over. 38 cases executed, 20 passed, 18 failed with 16 defects.</p>
-    <p class="meta">PDF · application under test: a news site I build and maintain</p>
-    <div class="links"><a href="https://eslamkaram-eg.github.io/work-samples/test-plan-al-khabar.pdf">Open the PDF</a></div>
-  </div>
-
-  <div class="card">
-    <div class="kicker">Document · QA-BR-ALK-001</div>
-    <h3>Defect report</h3>
-    <p>Twelve findings with severity, the area each one sits in, steps to reproduce, expected against actual, and the evidence captured. Every finding was reproduced twice before it was filed, so nothing in the list is a one-off glitch.</p>
-    <p class="meta">PDF · 0 critical · 0 high · 3 medium · 7 low · 2 informational</p>
-    <div class="links"><a href="https://eslamkaram-eg.github.io/work-samples/bug-report-al-khabar.pdf">Open the PDF</a></div>
-  </div>
-
-  <div class="card">
-    <div class="kicker">Document · QA-TSR-ALK-001</div>
-    <h3>Test summary</h3>
-    <p>What was executed, what passed and what did not, and a verdict in one sentence: fit for reading, not yet fit for a wide release, because three medium findings hit accessibility and navigation. Companion to the plan and the defect report.</p>
-    <p class="meta">PDF · a verdict with its reasoning</p>
-    <div class="links"><a href="https://eslamkaram-eg.github.io/work-samples/test-summary-al-khabar.pdf">Open the PDF</a></div>
-  </div>
-
-  <div class="card">
-    <div class="kicker">Document · API test report</div>
-    <h3>API testing, end to end</h3>
-    <p>Create, read, update and delete against a public demo booking API, plus auth enforcement and input validation, all over HTTPS with JSON payloads. Eight checks, six pass, two defects filed (one high, one medium), each with the request, the expected response and the actual one.</p>
-    <p class="meta">PDF · 2 pages · 8 checks · 2 defects</p>
-    <div class="links"><a href="https://eslamkaram-eg.github.io/work-samples/api-sample-report.pdf">Open the PDF</a></div>
-  </div>
-</div>
-<p class="meta">Each document carries "Internal demo work — not client work" in its footer. The application under test is a news site I build and maintain myself, tested as a live production build.</p>
-
-<h2>How the work is checked</h2>
-<div class="note">
-  <p style="margin:0 0 8px"><b>Fixtures, not hand-testing.</b> Every rule and every function has a fixture that must pass and a deliberately broken one that must fail, so a check that stops working shows up as a red line instead of a false pass.</p>
-  <p style="margin:0 0 8px"><b>One rule set, two runtimes.</b> The audit rules live in <code>audit.core.mjs</code>; the command line tool and the browser page both import it, and a test fails the build if either one starts defining its own rules.</p>
-  <p style="margin:0"><b>Real output in the README.</b> Each repository quotes the output of its own test run, including the first run that failed and what was wrong.</p>
+    <article class="card">
+      <div class="kicker">مستند · QA-TP-ALK-001</div>
+      <h3>خطة الاختبار</h3>
+<p>الخطة المكتوبة قبل الاختبار: الهدف، وما داخل النطاق وما خارجه، والتسعة مجالات مع طريقة كل مجال، والدليل الذي جُمع لكل مجال، والبيئة، والقيود معلنة لا مُجمَّلة. 38 حالة منفذة، 20 نجحت، و18 فشلت بـ16 عيبًا.</p>      <p class="meta">PDF · التطبيق تحت الاختبار: موقع أخباري أبنيه وأديره</p>
+      <div class="links"><a href="https://eslamkaram-eg.github.io/work-samples/test-plan-al-khabar.pdf">افتح الملف</a></div>
+    </article>
+    <article class="card">
+      <div class="kicker">مستند · QA-BR-ALK-001</div>
+      <h3>تقرير العيوب</h3>
+<p>اثنا عشر عيبًا مع درجة الخطورة، والمجال الذي يقع فيه كل عيب، وخطوات إعادة الإنتاج، والمتوقع مقابل الفعلي، والدليل المجموع. كل عيب أُعيد إنتاجه مرتين قبل تسجيله، فليس في القائمة شيء عابر.</p>      <p class="meta">PDF · 0 حرج · 0 مرتفع · 3 متوسط · 7 منخفض · 2 معلوماتي</p>
+      <div class="links"><a href="https://eslamkaram-eg.github.io/work-samples/bug-report-al-khabar.pdf">افتح الملف</a></div>
+    </article>
+    <article class="card">
+      <div class="kicker">مستند · QA-TSR-ALK-001</div>
+      <h3>ملخص الاختبار</h3>
+<p>ما نُفذ، وما نجح وما لم ينجح، وحكم في جملة واحدة: صالح للقراءة، وغير صالح بعد لإصدار واسع، لأن ثلاثة عيوب متوسطة تصيب الوصول والتنقل. مكمّل للخطة وتقرير العيوب.</p>      <p class="meta">PDF · حكم مع أسبابه</p>
+      <div class="links"><a href="https://eslamkaram-eg.github.io/work-samples/test-summary-al-khabar.pdf">افتح الملف</a></div>
+    </article>
+    <article class="card">
+      <div class="kicker">مستند · تقرير اختبار API</div>
+      <h3>اختبار واجهات برمجية من البداية إلى النهاية</h3>
+<p>إنشاء وقراءة وتحديث وحذف على واجهة حجز تجريبية عامة، مع فرض المصادقة والتحقق من المدخلات، كلها عبر HTTPS بحمولات JSON. ثمانية فحوص، ستة نجحت، وعيبان مسجلان (واحد مرتفع وواحد متوسط)، ولكل منهما الطلب والاستجابة المتوقعة والاستجابة الفعلية.</p>      <p class="meta">PDF · صفحتان · 8 فحوص · 2 عيب</p>
+      <div class="links"><a href="https://eslamkaram-eg.github.io/work-samples/api-sample-report.pdf">افتح الملف</a></div>
+    </article>
 </div>
 
+<h2 class="sec">كيف يُفحص العمل</h2>
+<div class="offer">
+  <ul>
+    <li><b>حالات اختبار لا فحص يدوي:</b> لكل قاعدة ولكل دالة حالة يجب أن تنجح وأخرى معطلة عمدًا يجب أن تفشل، فالفحص الذي يتوقف عن العمل يظهر كسطر أحمر لا كنجاح زائف.</li>
+    <li><b>مجموعة قواعد واحدة وبيئتان:</b> قواعد الفحص في <code>audit.core.mjs</code>، وأداة الطرفية وصفحة المتصفح تستوردانها، واختبار يُفشل البناء إن بدأ أحدهما يعرّف قواعده الخاصة.</li>
+    <li><b>مخرجات حقيقية في الملف التعريفي:</b> كل مستودع ينقل مخرجات تشغيله، بما فيه أول تشغيل فشل وما كان خطؤه.</li>
+  </ul>
+</div>
+<p class="intro" style="margin-top:14px">كل مستند يحمل في تذييله «عمل تجريبي داخلي — وليس أعمالًا لعملاء». والتطبيق تحت الاختبار موقع أخباري أبنيه وأديره بنفسي، ويُختبر كنسخة إنتاج حية.</p>
 </main>
 <footer>
-  <div class="wrap">Work for hire, remote. Internal demo work — not client work.<br>Contact: <a href="mailto:eslam.foda@outlook.com">eslam.foda@outlook.com</a><br><a href="../">Portfolio index</a> · <a href="../work/">Web build</a> · <a href="../automation/">Automation</a> · <a href="../video-editing/">Video</a></div>
+  <div class="wrap">
+    عمل بعقد، عن بُعد.<br>
+    للتواصل: <a href="mailto:eslam.foda@outlook.com">eslam.foda@outlook.com</a>
+    <br><a href="../">فهرس البورتفوليو</a> · <a href="../work/">بناء المواقع</a> · <a href="../automation/">الأتمتة</a> · <a href="./">اختبار البرمجيات</a> · <a href="../video-editing/">الفيديو</a> · <a href="../subtitles/">النصوص</a>
+  </div>
 </footer>
 </body>
 </html>

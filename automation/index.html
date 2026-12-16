@@ -46,7 +46,8 @@ table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(-
 th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;font-size:14.5px;vertical-align:top}
 th{background:#eef6f4;font-size:13px;color:var(--ink)}
 td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-pre{background:#0f1d1c;color:#d7ece8;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.7;overflow-x:auto;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace}
+pre{background:#0f1d1c;color:#d7ece8;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.7;overflow-x:auto;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+pre.pre-ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
 pre b{color:#7dd3c8;font-weight:400}
 .tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--teal);background:#e6f4f1;border:1px solid #cfe8e3;border-radius:999px;padding:2px 9px;margin:0 0 8px}
 </style>
@@ -68,7 +69,7 @@ pre b{color:#7dd3c8;font-weight:400}
     <article class="card">
       <div class="kicker">n8n · الفواتير</div>
       <h3>تذكير الفواتير المتأخرة</h3>
-<p><b>المدخل:</b> ملف CSV بالفواتير والعملاء.</p><p><b>ما يفعله:</b> تشغيل صباحي مجدول يحسب تأخر كل فاتورة، ويرتب الأكثر تأخرًا أولًا، ويبني الرسالة بالمبلغ وتاريخ الاستحقاق وعدد أيام التأخير. الفواتير المدفوعة تُستبعد، والفاتورة التي لم يحن موعدها لا يصدر لها شيء.</p><p><b>المخرج:</b> رسائل جاهزة للإرسال وملف CSV.</p><pre><b>ok</b>   الفواتير المدفوعة تُستبعد والترتيب بالأكثر تأخرًا أولًا
+<p><b>المدخل:</b> ملف CSV بالفواتير والعملاء.</p><p><b>ما يفعله:</b> تشغيل صباحي مجدول يحسب تأخر كل فاتورة، ويرتب الأكثر تأخرًا أولًا، ويبني الرسالة بالمبلغ وتاريخ الاستحقاق وعدد أيام التأخير. الفواتير المدفوعة تُستبعد، والفاتورة التي لم يحن موعدها لا يصدر لها شيء.</p><p><b>المخرج:</b> رسائل جاهزة للإرسال وملف CSV.</p><pre class="pre-ar"><b>ok</b>   الفواتير المدفوعة تُستبعد والترتيب بالأكثر تأخرًا أولًا
 <b>ok</b>   الفاتورة غير المستحقة لا يصدر لها تذكير
 <b>ok</b>   الرسالة تحمل المبلغ والتاريخ وأيام التأخير
 failures: 0</pre>      <p class="meta">مسار n8n + Node · 7 اختبارات · 0 فشل</p>

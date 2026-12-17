@@ -1,141 +1,190 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بناء المواقع — إسلام كرم</title>
-<meta name="description" content="تطبيقات ويب صغيرة للأعمال: فواتير، وحجز مواعيد، وكتالوج يطلب عبر واتساب، ومتابعة أقساط. كل تطبيق برابط حي وكود مفتوح.">
-<meta property="og:title" content="بناء المواقع — إسلام كرم">
-<meta property="og:description" content="تطبيقات ويب صغيرة للأعمال: فواتير، وحجز مواعيد، وكتالوج يطلب عبر واتساب، ومتابعة أقساط. كل تطبيق برابط حي وكود مفتوح.">
+<title>Web design and build — Islam</title>
+<meta name="description" content="Small business web apps built and shipped: invoicing, appointment booking, a catalog that orders through WhatsApp, and an installment tracker. Arabic-first, no server, live demos.">
+<meta property="og:title" content="Web design and build — Islam">
+<meta property="og:description" content="Invoicing, booking, catalog and installments apps: built, shipped, tested, with live demos and source.">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="ar_AR">
+<meta property="og:image" content="https://eslamkaram-eg.github.io/web-portfolio/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-:root{--teal:#0f766e;--ink:#0d1f1d;--muted:#5d6f6c;--line:#dbe6e4;--bg:#f6faf9;--card:#fff}
+:root{--teal:#0f766e;--teal2:#14b8a6;--ink:#0d1f1d;--muted:#5d6f6c;--line:#dbe6e4;--bg:#f6faf9;--card:#fff}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,Arial,sans-serif;line-height:1.85}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
 header{background:linear-gradient(135deg,#0f1d1c,#134e4a);color:#fff;padding:44px 20px 38px}
 .wrap{max-width:1040px;margin:0 auto}
-header h1{margin:0;font-size:30px}
+header h1{margin:0;font-size:28px;letter-spacing:-.01em}
 header .role{margin:8px 0 0;color:#7dd3c8;font-weight:700;font-size:15px}
-header p{margin:12px 0 0;color:#b7d3cf;max-width:720px;font-size:15.5px}
-.badge{display:inline-block;font-size:12px;font-weight:700;color:#ffd479;border:1px solid #4a3a12;background:#221b08;border-radius:4px;padding:5px 10px;margin-top:16px}
+header p{margin:12px 0 0;color:#b7d3cf;max-width:680px;font-size:15px}
+header a{color:#fff}
+.badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#ffd479;border:1px solid #4a3a12;background:#221b08;border-radius:4px;padding:4px 9px;margin-top:14px}
 main{max-width:1040px;margin:0 auto;padding:26px 20px 10px}
-h2{font-size:21px;margin:0}
-.chan{margin:30px 0 6px}
-.chan-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px}
-.chan-link{color:var(--teal);font-weight:700;text-decoration:none;font-size:13.5px;border-bottom:1px solid #bfe0db}
-.chan-desc{color:var(--muted);font-size:14.5px;margin:10px 0 14px;max-width:820px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column}
-.card h3{margin:0 0 6px;font-size:16.5px;line-height:1.6;font-weight:700}
-.meta{margin:0 0 12px;font-size:12.5px;color:#7d8f8c}
+h2{font-size:20px;margin:28px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column}
+.card h3{margin:0 0 8px;font-size:17px;line-height:1.45}
+.card .kicker{font-size:12px;color:var(--teal);font-weight:700;letter-spacing:.03em;margin-bottom:6px}
+.card p{margin:0 0 10px;color:var(--muted);font-size:14.5px}
+.card ul{margin:0 0 12px;padding-inline-start:18px;color:var(--muted);font-size:14px}
+.card ul li{margin:4px 0}
+.meta{margin:0 0 12px;font-size:12.5px;color:#7d8f8c;font-family:ui-monospace,Consolas,monospace}
 .links{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;margin-top:auto}
 .links a{color:var(--teal);font-weight:700;text-decoration:none;border-bottom:1px solid #bfe0db;padding-bottom:1px}
-.offer{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:14px}
-.offer ul{margin:0;padding-inline-start:22px;color:var(--muted);font-size:15px}
-.offer li{margin:8px 0}
+.links a:hover{border-color:var(--teal)}
+.offer{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.offer ul{margin:0;padding-inline-start:20px;color:var(--muted);font-size:14.5px}
+.offer li{margin:6px 0}
 .offer b{color:var(--ink)}
-h2.sec{margin:34px 0 12px}
-footer{max-width:1040px;margin:24px auto 0;padding:18px 20px 40px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 56px;position:relative;font-size:14.5px;color:var(--muted)}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:13px;width:26px;height:26px;border-radius:50%;background:#0f1d1c;color:#7dd3c8;font-weight:700;font-size:13px;display:grid;place-items:center}
+.steps b{color:var(--ink)}
+pre{background:#0f1d1c;color:#d7ece8;border-radius:10px;padding:12px 14px;overflow:auto;font-size:12.5px;line-height:1.6;margin:0 0 12px}
+footer{max-width:1040px;margin:20px auto 0;padding:18px 20px 40px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
 footer a{color:var(--teal)}
 nav.crumbs{max-width:1040px;margin:0 auto;padding:14px 20px 0;font-size:13.5px}
 nav.crumbs a{color:var(--teal);text-decoration:none}
-.intro{color:var(--muted);font-size:15px;margin:0 0 6px}
-
-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:6px 0 4px}
-th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;font-size:14.5px;vertical-align:top}
-th{background:#eef6f4;font-size:13px;color:var(--ink)}
-td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-pre{background:#0f1d1c;color:#d7ece8;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.7;overflow-x:auto;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
-pre.pre-ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
-pre b{color:#7dd3c8;font-weight:400}
-.tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--teal);background:#e6f4f1;border:1px solid #cfe8e3;border-radius:999px;padding:2px 9px;margin:0 0 8px}
 </style>
 </head>
 <body>
-<nav class="crumbs"><a href="../">فهرس البورتفوليو</a></nav>
+<nav class="crumbs"><a href="../">Portfolio index</a> · <a href="../work-ar/" hreflang="ar" lang="ar">النسخة العربية</a></nav>
 <header>
   <div class="wrap">
-    <h1>بناء المواقع</h1>
-    <p class="role">تطبيقات صغيرة للأعمال · واجهات عربية أولًا · بلا خادم تدفع ثمنه</p>
-    <p>أربعة تطبيقات مبنية وتعمل: فاتورة، وحجز مواعيد، وكتالوج منتجات يطلب عبر واتساب، ومتابعة أقساط. كل واحد رابط يعمل، ومستودع مفتوح، وقائمة بما يفعله فعلًا. لا شيء هنا تصوّر بلا تنفيذ.</p>
-    <p><span class="badge">عمل تجريبي داخلي — وليس أعمالًا لعملاء</span></p>
+    <h1>Web design and build</h1>
+    <p class="role">Small business apps · Arabic-first layouts · No server to pay for</p>
+    <p>Four apps built and running: invoicing, appointment booking, a product catalog that takes orders through WhatsApp, and an installment tracker. Each one is a working link, an open repository, and a list of what it actually does. Nothing here is a mockup.</p>
+    <p><span class="badge">Internal demo work — not client work</span></p>
   </div>
 </header>
 <main>
-<h2 class="sec">تطبيقات مبنية وتعمل</h2>
-<p class="chan-desc">أربعة تطبيقات: فاتورة، وحجز مواعيد، وكتالوج منتجات يطلب عبر واتساب، ومتابعة أقساط. كل واحد رابط يعمل، ومستودع مفتوح، وقائمة بما يفعله فعلًا. لا شيء هنا تصوّر بلا تنفيذ.</p>
+
+<h2>Built and live</h2>
 <div class="grid">
-    <article class="card">
-      <div class="kicker">مبني ويعمل · فاتورة</div>
-      <h3>استوديو الفواتير وعروض الأسعار</h3>
-<p><b>المشكلة:</b> فواتير وعروض أسعار تُكتب يدويًا في معالج نصوص، مع إعادة الترقيم والإجماليات في كل مرة.</p><p><b>ما يفعله:</b> ترقيم تلقائي للفواتير وعروض الأسعار؛ خصم لكل بند ثم ضريبة على الإجمالي؛ تنسيق طباعة A4 أو حفظ PDF من المتصفح؛ وكل شيء محفوظ في المتصفح بلا خادم وبلا فاتورة شهرية.</p>      <p class="meta">HTML · CSS · JavaScript · بلا اعتماديات</p>
-      <div class="links"><a href="https://eslamkaram-eg.github.io/fatoura-invoice-studio/">افتح التطبيق</a> <a href="https://github.com/eslamkaram-eg/fatoura-invoice-studio">الكود</a></div>
-    </article>
-    <article class="card">
-      <div class="kicker">مبني ويعمل · موعد</div>
-      <h3>نظام حجز المواعيد</h3>
-<p><b>المشكلة:</b> مواعيد تُحجز بالهاتف، وحجوزات مزدوجة، وتذكيرات تُكتب يدويًا.</p><p><b>ما يفعله:</b> خدمات لكل منها مدتها وسعرها؛ ساعات عمل لكل يوم من أيام الأسبوع؛ الموعد المحجوز لا يُحجز مرتين؛ وقائمة حجوزات مع رسالة تأكيد واتساب جاهزة لكل حجز.</p>      <p class="meta">تطبيق حي · يعمل بلوحة المفاتيح · تخطيط من اليمين إلى اليسار</p>
-      <div class="links"><a href="https://eslamkaram-eg.github.io/mawid-booking/">افتح التطبيق</a> <a href="https://github.com/eslamkaram-eg/mawid-booking">الكود</a></div>
-    </article>
-    <article class="card">
-      <div class="kicker">مبني ويعمل · دكان</div>
-      <h3>كتالوج منتجات يطلب عبر واتساب</h3>
-<p><b>المشكلة:</b> متجر ينشر منتجاته على وسائل التواصل ويجيب عن الأسئلة نفسها في الرسائل.</p><p><b>ما يفعله:</b> منتجات بحسب الفئة مع بحث فوري؛ سلة بكميات وإجمالي متجدد؛ رسوم توصيل مع حد أدنى للطلب وحد للتوصيل المجاني؛ والطلب يخرج رسالة واتساب مكتوبة بالكامل.</p>      <p class="meta">بلا دفع إلكتروني · يعمل على الهاتف أولًا</p>
-      <div class="links"><a href="https://eslamkaram-eg.github.io/dokkan-catalog/">افتح التطبيق</a> <a href="https://github.com/eslamkaram-eg/dokkan-catalog">الكود</a></div>
-    </article>
-    <article class="card">
-      <div class="kicker">مبني ويعمل · تقسيط</div>
-      <h3>متابعة أقساط العملاء</h3>
-<p><b>المشكلة:</b> عقود أقساط محفوظة على ورق: من دفع، ومن تأخر، وكم بقي.</p><p><b>ما يفعله:</b> جدول محسوب حتى القرش الأخير بما فيه تقريب القسط الأخير؛ حالة لكل قسط: مدفوع أو متأخر أو مستحق قريبًا؛ إجماليات المحصَّل والمتبقي لكل عقد؛ وطباعة A4 وملف نسخة احتياطية يمكن إعادة تحميله.</p><pre class="pre-ar"><b>ok</b>   عقد كامل بلا أخطاء
-<b>ok</b>   القسط الأخير يستوعب التقريب
-28 نجح، 0 فشل</pre>      <p class="meta">JavaScript · 28 اختبارًا · بلا اعتماديات</p>
-      <div class="links"><a href="https://eslamkaram-eg.github.io/taqseet/">افتح التطبيق</a> <a href="https://github.com/eslamkaram-eg/taqseet">الكود والاختبارات</a></div>
-    </article>
+  <div class="card">
+    <div class="kicker">Invoicing</div>
+    <h3>Invoice and quote studio</h3>
+    <p><b>Problem:</b> invoices and quotes typed by hand in a word processor, with numbering and totals redone every time.</p>
+    <ul>
+      <li>Automatic numbering for invoices and quotes</li>
+      <li>Discount per line, then tax on the total</li>
+      <li>Print layout on A4, or save as PDF from the browser</li>
+      <li>Everything saved in the browser: no server, no monthly bill</li>
+    </ul>
+    <p class="meta">HTML · CSS · JavaScript · no dependencies</p>
+    <div class="links">
+      <a href="https://eslamkaram-eg.github.io/fatoura-invoice-studio/">Open the app</a>
+      <a href="https://github.com/eslamkaram-eg/fatoura-invoice-studio">Source</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="kicker">Booking</div>
+    <h3>Appointment booking</h3>
+    <p><b>Problem:</b> appointments booked over the phone, double bookings, and reminders written by hand.</p>
+    <ul>
+      <li>Services with their own duration and price</li>
+      <li>Working hours per day of the week</li>
+      <li>A slot already taken cannot be booked twice</li>
+      <li>A bookings list, and a ready WhatsApp confirmation per booking</li>
+    </ul>
+    <p class="meta">Live app · keyboard reachable · RTL layout</p>
+    <div class="links">
+      <a href="https://eslamkaram-eg.github.io/mawid-booking/">Open the app</a>
+      <a href="https://github.com/eslamkaram-eg/mawid-booking">Source</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="kicker">Catalog and orders</div>
+    <h3>Product catalog that orders through WhatsApp</h3>
+    <p><b>Problem:</b> a shop posting products on social media and answering the same questions in DMs.</p>
+    <ul>
+      <li>Products by category, with instant search</li>
+      <li>Cart with quantities and a running total</li>
+      <li>Delivery fee with a minimum order and a free-delivery threshold</li>
+      <li>The order leaves as a fully written WhatsApp message</li>
+    </ul>
+    <p class="meta">No checkout to pay for · works on a phone first</p>
+    <div class="links">
+      <a href="https://eslamkaram-eg.github.io/dokkan-catalog/">Open the app</a>
+      <a href="https://github.com/eslamkaram-eg/dokkan-catalog">Source</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="kicker">Installments</div>
+    <h3>Customer installment tracker</h3>
+    <p><b>Problem:</b> installment contracts kept on paper: who paid, who is late, and how much is left.</p>
+    <ul>
+      <li>A schedule calculated to the last piaster, including the rounding on the final installment</li>
+      <li>Status per installment: paid, late, due soon</li>
+      <li>Totals collected and remaining, per contract</li>
+      <li>A4 print, and a backup file you can reload</li>
+    </ul>
+    <pre>ok   a complete contract has no errors
+ok   the last installment absorbs the rounding
+28 passed, 0 failed</pre>
+    <div class="links">
+      <a href="https://eslamkaram-eg.github.io/taqseet/">Open the app</a>
+      <a href="https://github.com/eslamkaram-eg/taqseet">Source and tests</a>
+    </div>
+  </div>
 </div>
 
-<h2 class="sec">ما يتضمنه البناء</h2>
+<h2>What a build includes</h2>
 <div class="offer">
   <ul>
-    <li><b>صفحة واحدة أو تطبيق صغير،</b> مبني للعمل المطلوب نفسه، لا قالبًا مع تغيير النص.</li>
-    <li><b>العربية كما ينبغي:</b> تخطيط من اليمين إلى اليسار، والأرقام العربية حيث موضعها، وخط لا يقطع اتصال الحروف.</li>
-    <li><b>الهاتف أولًا:</b> يُفحص عند عرض 390 بكسل قبل أن يُعد منتهيًا.</li>
-    <li><b>فحص الوصول ومحركات البحث</b> بأداة الفحص أدناه: العنوان، واللغة، والاتجاه، والنص البديل للصور، وتسميات الحقول، وترتيب العناوين، وصورة المعاينة الاجتماعية.</li>
-    <li><b>التسليم:</b> المصدر، والمستودع، وطريقة تغيير النص والأسعار بنفسك.</li>
+    <li><b>One page or one small app,</b> built to the job in front of it, not a template with the text swapped.</li>
+    <li><b>Arabic done properly:</b> right-to-left layout, Arabic numerals where they belong, and no font that breaks the letter joins.</li>
+    <li><b>A phone first.</b> Checked at 390px wide before it is called finished.</li>
+    <li><b>An accessibility and SEO check</b> with the audit tool below: title, language, direction, image alt text, form labels, heading order, social preview.</li>
+    <li><b>Handover:</b> the source, the repository, and how to change the text and the prices yourself.</li>
   </ul>
 </div>
 
-<h2 class="sec">أداتان تضبطان المعيار</h2>
+<h2>Two tools that set the standard</h2>
 <div class="grid">
-    <article class="card">
-      <div class="kicker">أداة · سطر أوامر ومتصفح</div>
-      <h3>فحص الصفحة</h3>
-<p>أربعة عشر فحصًا على أي صفحة: طول العنوان، واللغة، والاتجاه، وإعداد العرض، وعنوان h1 واحد، وترتيب العناوين، والنص البديل للصور، وتسميات الحقول، وأسماء الأزرار، ونص الروابط، ووصف الصفحة، ووسوم Open Graph، والترميز، وحجم الصفحة. يعمل في الطرفية وفي المتصفح من القواعد نفسها.</p>      <p class="meta">14 فحصًا · 7 اختبارات · كشف أخطاء حقيقية في صفحاتي</p>
-      <div class="links"><a href="https://eslamkaram-eg.github.io/page-audit/">نموذج حي</a> <a href="https://github.com/eslamkaram-eg/page-audit">الكود</a></div>
-    </article>
-    <article class="card">
-      <div class="kicker">أداة · تعمل في المتصفح</div>
-      <h3>تنظيف النص العربي</h3>
-<p>يزيل التشكيل والتطويل، ويحوّل الأرقام الهندية، ويصلح المسافات حول علامات الترقيم، ويعدّ الكلمات والحروف قبل وبعد. كُتبت لأن النص العربي المنسوخ من ثلاثة مصادر لا يتطابق أبدًا.</p>      <p class="meta">5 اختبارات · العدّ قبل وبعد ظاهر</p>
-      <div class="links"><a href="https://eslamkaram-eg.github.io/arabic-text-cleaner/">افتح الأداة</a> <a href="https://github.com/eslamkaram-eg/arabic-text-cleaner">الكود</a></div>
-    </article>
+  <div class="card">
+    <div class="kicker">Tool</div>
+    <h3>Page audit</h3>
+    <p>Fourteen checks on any page: title length, <code>lang</code>, <code>dir</code>, viewport, a single <code>h1</code>, heading order, image alt text, form labels, button names, link text, meta description, Open Graph tags, charset and page size. Runs in the terminal and in the browser from the same rules.</p>
+    <p class="meta">14 checks · 7 tests · found real faults on my own pages</p>
+    <div class="links">
+      <a href="https://eslamkaram-eg.github.io/page-audit/">Live demo</a>
+      <a href="../testing/">How it is tested</a>
+    </div>
+  </div>
+  <div class="card">
+    <div class="kicker">Tool</div>
+    <h3>Arabic text cleaner</h3>
+    <p>Removes tashkeel and tatweel, converts Arabic-Indic digits, fixes spacing around punctuation, and counts words and characters before and after. Written because Arabic text pasted from three sources never matches.</p>
+    <p class="meta">5 tests · before and after counts shown</p>
+    <div class="links">
+      <a href="https://eslamkaram-eg.github.io/arabic-text-cleaner/">Open the tool</a>
+      <a href="https://github.com/eslamkaram-eg/arabic-text-cleaner">Source</a>
+    </div>
+  </div>
 </div>
 
-<h2 class="sec">كيف يجري البناء</h2>
-<div class="offer">
-  <ul>
-    <li><b>تحديد النطاق في محادثة واحدة:</b> ما يجب أن تفعله الصفحة أو التطبيق، ومن يستخدمه، وما الذي يحل مكانه. يُكتب قبل أن يُبنى أي شيء.</li>
-    <li><b>بناء أصغر نسخة كاملة:</b> كل شاشة تعمل بمحتوى حقيقي، لا نص مؤقت ينتظر الحقيقي.</li>
-    <li><b>الفحص ثم عرض الفحص:</b> عرض الهاتف، ولوحة المفاتيح وحدها، والفحص ذو الأربعة عشر بندًا، والاختبارات الآلية حيث يوجد منطق يستحق الاختبار.</li>
-    <li><b>التسليم والبقاء متاحًا:</b> المستودع، والمصدر، والتغييرات التي يمكنك إجراؤها بنفسك دوني.</li>
-  </ul>
-</div>
+<h2>How a build runs</h2>
+<ol class="steps">
+  <li><b>Scope in one conversation.</b> What the page or app has to do, who uses it, and what it replaces. Written down before anything is built.</li>
+  <li><b>Build the smallest complete version.</b> Every screen working with real content, not placeholder text waiting for the real thing.</li>
+  <li><b>Check it, then show the check.</b> Phone width, keyboard only, the fourteen-point audit, and automated tests where there is logic to test.</li>
+  <li><b>Hand over and stay reachable.</b> Repository, source, and the changes you can make yourself without me.</li>
+</ol>
+
 </main>
 <footer>
   <div class="wrap">
-    التطبيقات أعلاه ملكي، بُنيت لإظهار المعيار، بروابط حية ومصدر مفتوح.<br>
-    للتواصل: <a href="mailto:eslam.foda@outlook.com">eslam.foda@outlook.com</a>
-    <br><a href="../">فهرس البورتفوليو</a> · <a href="./">بناء المواقع</a> · <a href="../automation/">الأتمتة</a> · <a href="../testing/">اختبار البرمجيات</a> · <a href="../video-editing/">الفيديو</a> · <a href="../subtitles/">النصوص</a>
+    Internal demo work — not client work. The apps above are mine, built to show the standard, with live links and open source.
+    <br>Contact: <a href="mailto:eslam.foda@outlook.com">eslam.foda@outlook.com</a>
+    <br><a href="../">Portfolio index</a> · <a href="../automation/">Automation</a> · <a href="../testing/">Software testing</a> · <a href="../video-editing/">Video</a>
   </div>
 </footer>
 </body>

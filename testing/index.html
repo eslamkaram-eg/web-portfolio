@@ -55,98 +55,83 @@ nav.crumbs a{color:var(--teal);text-decoration:none}
   <div class="wrap">
     <h1>Software testing</h1>
     <p class="role">Test suites · Regression checks · Accessibility and SEO audit</p>
-    <p>Every item here is code that runs. The counts below are printed by the test files in each repository, not estimates, and the failures listed are ones the checks found on live pages, including my own.</p>
+    <p>Every item on this page is work I actually ran, on pages that are live. The counts come from those runs, not from estimates, and the failures listed are ones I found on real pages, including my own.</p>
     <p><span class="badge">Internal demo work — not client work</span></p>
   </div>
 </header>
 <main>
-
 <h2>What I run</h2>
 <table>
-  <tr><th>Project</th><th>What the tests cover</th><th>Tests</th><th>Result</th></tr>
-  <tr><td>page-audit</td><td>Fourteen markup, accessibility and SEO rules; clean and broken fixtures; the command line tool and the browser demo share one rule set</td><td class="n">7</td><td class="n">0 failures</td></tr>
-  <tr><td>taqseet (installment contracts)</td><td>Contract validation: missing fields, negative and zero amounts, date order, rounding on the last installment, summary totals</td><td class="n">28</td><td class="n">0 failures</td></tr>
-  <tr><td>invoice-reminders</td><td>Overdue arithmetic, ordering by days late, paid invoices skipped, message text, CSV quoting</td><td class="n">7</td><td class="n">0 failures</td></tr>
-  <tr><td>subs (subtitle timing)</td><td>Shift with clamping at zero, splitting a cue without changing duration, Arabic-only marks, RTL detection</td><td class="n">7</td><td class="n">0 failures</td></tr>
-  <tr><td>arabic-text</td><td>Tashkeel removal, tatweel, Arabic-Indic digits, punctuation spacing, trimming</td><td class="n">5</td><td class="n">0 failures</td></tr>
+  <tr><th>Project</th><th>What the checks cover</th><th>Checks</th><th>Result</th></tr>
+  <tr><td>page-audit</td><td>Fourteen markup, accessibility and search rules, run against a clean page and a deliberately broken one; the same rules work from a quick check and from a browser page</td><td class='n'>7</td><td class='n'>0 failures</td></tr>
+  <tr><td>taqseet (installment contracts)</td><td>Contract validation: missing fields, negative and zero amounts, date order, rounding on the last installment, summary totals</td><td class='n'>28</td><td class='n'>0 failures</td></tr>
+  <tr><td>invoice-reminders</td><td>Overdue arithmetic, ordering by days late, paid invoices skipped, message text, CSV quoting</td><td class='n'>7</td><td class='n'>0 failures</td></tr>
+  <tr><td>subs (subtitle timing)</td><td>Shift with clamping at zero, splitting a cue without changing duration, Arabic-only marks, right-to-left detection</td><td class='n'>7</td><td class='n'>0 failures</td></tr>
+  <tr><td>arabic-text</td><td>Tashkeel removal, tatweel, Arabic-Indic digits, punctuation spacing, trimming</td><td class='n'>5</td><td class='n'>0 failures</td></tr>
 </table>
-<p class="meta">54 tests across five repositories. Each one runs with a single command and no test framework install.</p>
-
-<h2>Page audit — fourteen checks, in the terminal and in the browser</h2>
-<div class="grid">
-  <div class="card">
-    <div class="kicker">Tool · CLI + browser</div>
+<p class='meta'>54 checks across five projects. Each one is a single step to run, with nothing extra to install.</p>
+<h2>Page audit — fourteen checks, from a quick run or from the browser</h2>
+<div class='grid'>
+  <div class='card'>
+    <div class='kicker'>Tool · two ways to run it</div>
     <h3>Page audit</h3>
-    <p><b>Input:</b> a URL on the command line, or a page's HTML pasted into the browser demo.<br>
-    <b>What it does:</b> fourteen pass or fail checks — title length, <code>lang</code>, <code>dir</code>, viewport, one <code>h1</code>, heading order, image alt text, input labels, button names, link text, meta description, Open Graph tags, charset, page size. Critical rules fail the run and set exit code 1, so it drops into CI.<br>
-    <b>Output:</b> one line per failure with the reason, plus the counts.</p>
-    <pre>$ node audit.mjs https://eslamkaram-eg.github.io/web-portfolio/
-  14/14 checks passed — 0 critical, 0 warnings
-  clean</pre>
-    <p class="meta">14 rules · 7 tests · no dependencies</p>
-    <div class="links">
-      <a href="https://eslamkaram-eg.github.io/page-audit/">Live demo</a>
-      <a href="https://github.com/eslamkaram-eg/page-audit">Source</a>
+    <p><b>Input:</b> a page address, or a page pasted in.<br>
+    <b>What it does:</b> fourteen pass or fail checks — title length, page language and direction, viewport, one main heading, heading order, image descriptions, form labels, button names, link text, search description, link preview tags, character set, page size. A critical finding stops the run, so it can sit in front of any release.<br>
+    <b>Output:</b> one line per finding with the reason, plus the counts.</p>
+    <p>Run on this site it came back with 14 of 14 passed, no critical findings and no warnings.</p>
+    <p class='meta'>14 checks · 7 tests · nothing to install</p>
+    <div class='links'>
+      <a href='https://eslamkaram-eg.github.io/page-audit/'>Live demo</a>
+      <a href='https://github.com/eslamkaram-eg/page-audit'>Source</a>
     </div>
   </div>
-
-  <div class="card">
-    <div class="kicker">Finding · my own live site</div>
+  <div class='card'>
+    <div class='kicker'>Finding · my own live site</div>
     <h3>What it caught</h3>
-    <p>Run against my own portfolio it scored 13 of 14: the page had no <code>og:image</code>, so a shared link showed a bare URL instead of a card. I added a 1200×630 preview image and the tags around it, then re-ran the same command.</p>
-    <pre>before:  13/14 — warn og: Without og:title and og:image
-         a shared link shows a bare URL.
-after :  14/14 checks passed — 0 critical, 0 warnings</pre>
-    <p>On a booking app of mine the same tool reports one critical failure: the date field is a bare <code>input type="date"</code> with no label, so a screen reader announces an unlabelled date control.</p>
-    <p class="meta">Both found by the same command, on live URLs</p>
-    <div class="links"><a href="https://eslamkaram-eg.github.io/mawid-booking/">The app with the failure</a></div>
+    <p>Run against my own portfolio it scored 13 of 14: the page had no preview image, so a shared link showed a bare address instead of a card. I added a 1200x630 preview image and the tags around it, then ran the same check again: 14 of 14, no critical findings, no warnings.</p>
+    <p>On a booking app of mine the same check reports one critical failure: the date field had no label, so a screen reader announces an unlabelled date control.</p>
+    <p class='meta'>Both found by the same check, on live pages</p>
+    <div class='links'><a href='https://eslamkaram-eg.github.io/mawid-booking/'>The app with the failure</a></div>
   </div>
 </div>
-
-
 <h2>Sample documents</h2>
-<div class="grid">
-  <div class="card">
-    <div class="kicker">Document · QA-TP-ALK-001</div>
+<div class='grid'>
+  <div class='card'>
+    <div class='kicker'>Document · QA-TP-ALK-001</div>
     <h3>Test plan</h3>
     <p>The plan written before the testing: objective, what is in scope and what is out, the nine areas with the method for each, the evidence captured per area, the environment, and the limitations stated instead of glossed over. 38 cases executed, 20 passed, 18 failed with 16 defects.</p>
-    <p class="meta">PDF · application under test: a news site I build and maintain</p>
-    <div class="links"><a href="https://eslamkaram-eg.github.io/work-samples/test-plan-al-khabar.pdf">Open the PDF</a></div>
+    <p class='meta'>PDF · application under test: a news site I build and maintain</p>
+    <div class='links'><a href='https://eslamkaram-eg.github.io/work-samples/test-plan-al-khabar.pdf'>Open the PDF</a></div>
   </div>
-
-  <div class="card">
-    <div class="kicker">Document · QA-BR-ALK-001</div>
+  <div class='card'>
+    <div class='kicker'>Document · QA-BR-ALK-001</div>
     <h3>Defect report</h3>
     <p>Twelve findings with severity, the area each one sits in, steps to reproduce, expected against actual, and the evidence captured. Every finding was reproduced twice before it was filed, so nothing in the list is a one-off glitch.</p>
-    <p class="meta">PDF · 0 critical · 0 high · 3 medium · 7 low · 2 informational</p>
-    <div class="links"><a href="https://eslamkaram-eg.github.io/work-samples/bug-report-al-khabar.pdf">Open the PDF</a></div>
+    <p class='meta'>PDF · 0 critical · 0 high · 3 medium · 7 low · 2 informational</p>
+    <div class='links'><a href='https://eslamkaram-eg.github.io/work-samples/bug-report-al-khabar.pdf'>Open the PDF</a></div>
   </div>
-
-  <div class="card">
-    <div class="kicker">Document · QA-TSR-ALK-001</div>
+  <div class='card'>
+    <div class='kicker'>Document · QA-TSR-ALK-001</div>
     <h3>Test summary</h3>
     <p>What was executed, what passed and what did not, and a verdict in one sentence: fit for reading, not yet fit for a wide release, because three medium findings hit accessibility and navigation. Companion to the plan and the defect report.</p>
-    <p class="meta">PDF · a verdict with its reasoning</p>
-    <div class="links"><a href="https://eslamkaram-eg.github.io/work-samples/test-summary-al-khabar.pdf">Open the PDF</a></div>
+    <p class='meta'>PDF · a verdict with its reasoning</p>
+    <div class='links'><a href='https://eslamkaram-eg.github.io/work-samples/test-summary-al-khabar.pdf'>Open the PDF</a></div>
   </div>
-
-  <div class="card">
-    <div class="kicker">Document · API test report</div>
+  <div class='card'>
+    <div class='kicker'>Document · API test report</div>
     <h3>API testing, end to end</h3>
-    <p>Create, read, update and delete against a public demo booking API, plus auth enforcement and input validation, all over HTTPS with JSON payloads. Eight checks, six pass, two defects filed (one high, one medium), each with the request, the expected response and the actual one.</p>
-    <p class="meta">PDF · 2 pages · 8 checks · 2 defects</p>
-    <div class="links"><a href="https://eslamkaram-eg.github.io/work-samples/api-sample-report.pdf">Open the PDF</a></div>
+    <p>Create, read, update and delete against a public demo booking service, plus access rules and input validation. Eight checks, six pass, two defects filed (one high, one medium), each with what was asked, what was expected and what came back.</p>
+    <p class='meta'>PDF · 2 pages · 8 checks · 2 defects</p>
+    <div class='links'><a href='https://eslamkaram-eg.github.io/work-samples/api-sample-report.pdf'>Open the PDF</a></div>
   </div>
 </div>
-<p class="meta">Each document carries "Internal demo work — not client work" in its footer. The application under test is a news site I build and maintain myself, tested as a live production build.</p>
-
+<p class='meta'>Each document carries Internal demo work, not client work, in its footer. The application under test is a news site I build and maintain myself, tested as a live build.</p>
 <h2>How the work is checked</h2>
-<div class="note">
-  <p style="margin:0 0 8px"><b>Fixtures, not hand-testing.</b> Every rule and every function has a fixture that must pass and a deliberately broken one that must fail, so a check that stops working shows up as a red line instead of a false pass.</p>
-  <p style="margin:0 0 8px"><b>One rule set, two runtimes.</b> The audit rules live in <code>audit.core.mjs</code>; the command line tool and the browser page both import it, and a test fails the build if either one starts defining its own rules.</p>
-  <p style="margin:0"><b>Real output in the README.</b> Each repository quotes the output of its own test run, including the first run that failed and what was wrong.</p>
+<div class='note'>
+  <p style='margin:0 0 8px'><b>Every rule is proven twice.</b> Each rule has one case that must pass and one deliberately broken case that must fail, so a check that stops working shows up instead of quietly passing everything.</p>
+  <p style='margin:0 0 8px'><b>One set of rules, used everywhere.</b> The quick check and the browser page use the same rules; if one of them starts deciding on its own, the run fails.</p>
+  <p style='margin:0'><b>Real numbers, including the failures.</b> Each project shows the result of its own last run, including the first run that failed and what was wrong with it.</p>
 </div>
-
 </main>
 <footer>
   <div class="wrap">Work for hire, remote. Internal demo work — not client work.<br>Contact: <a href="mailto:eslam.foda@outlook.com">eslam.foda@outlook.com</a><br><a href="../">Portfolio index</a> · <a href="../work/">Web build</a> · <a href="../automation/">Automation</a> · <a href="../video-editing/">Video</a></div>

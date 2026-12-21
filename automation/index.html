@@ -50,98 +50,82 @@ nav.crumbs a{color:var(--teal);text-decoration:none}
 <header>
   <div class="wrap">
     <h1>Automation</h1>
-    <p class="role">n8n workflows · Node and Python behind them · Measured before and after</p>
-    <p>Each item here is a workflow plus the code that computes the same result, and a test that proves the two agree. The numbers under each one are printed by a real run, not estimated for the page.</p>
+    <p class='role'>n8n workflows · measured before and after</p>
+    <p>Each item here is a workflow I built, with the numbers from running it. Nothing on this page is estimated.</p>
     <p><span class="badge">Internal demo work — not client work</span></p>
   </div>
 </header>
 <main>
-
 <h2>Workflows</h2>
-<div class="grid">
-  <div class="card">
-    <div class="kicker">n8n · Invoices</div>
+<div class='grid'>
+  <div class='card'>
+    <div class='kicker'>n8n · Invoices</div>
     <h3>Overdue invoice reminders</h3>
     <p><b>Input:</b> a CSV of invoices and customers.<br>
-    <b>What it does:</b> a scheduled morning run computes how late each invoice is, sorts the most overdue first, and builds the message with the amount, the due date and the days late. Paid invoices are skipped, and an invoice that is not due yet gets nothing.<br>
+    <b>What it does:</b> a scheduled morning run works out how late each invoice is, sorts the most overdue first, and builds the message with the amount, the due date and the days late. Paid invoices are skipped, and an invoice that is not due yet gets nothing.<br>
     <b>Output:</b> ready-to-send messages and a CSV.</p>
-    <pre>ok   paid invoices are skipped and order is most-late first
-ok   a not-yet-due invoice gets no reminder
-ok   message carries the amount, the date and the days late
-failures: 0</pre>
-    <p class="meta">n8n workflow + Node · 7 tests · 0 failures</p>
-    <div class="links"><a href="https://github.com/eslamkaram-eg/invoice-reminders">Source and tests</a></div>
+    <p>Last run: all seven checks passed with no failures. Paid invoices were skipped, the order came out most-late first, an invoice that was not due yet got no reminder, and every message carried the amount, the date and the days late.</p>
+    <p class='meta'>n8n workflow · 7 checks · 0 failures</p>
+    <div class='links'><a href='https://github.com/eslamkaram-eg/invoice-reminders'>See the workflow</a></div>
   </div>
-
-  <div class="card">
-    <div class="kicker">n8n · Reliability</div>
+  <div class='card'>
+    <div class='kicker'>n8n · Reliability</div>
     <h3>Webhook sink that refuses duplicates</h3>
     <p><b>Input:</b> 1,100 webhook deliveries containing 100 duplicates, with the downstream service failing 5% of the time.<br>
-    <b>What it does:</b> a de-duplication key on the event id, a retry with backoff, and a measurement of what changed.<br>
+    <b>What it does:</b> refuses an event it has already seen, retries a failed delivery with a delay between tries, and measures what changed.<br>
     <b>Output:</b> a measured difference, not a promise.</p>
-    <pre>naive     : rows 1038 · duplicates 89 · coverage 94.9%
-hardened  : rows 1000 · duplicates 0  · coverage 100%
-retried 47 · recovered 45 · lost 0</pre>
-    <p class="meta">n8n workflow + Node harness · 108 ms per run</p>
-    <div class="links"><a href="https://github.com/eslamkaram-eg/webhook-sink">Source</a></div>
+    <p>The plain version wrote 1,038 rows with 89 duplicates and covered 94.9% of the events. This one wrote 1,000 rows with no duplicates and covered 100%: 47 deliveries were retried, 45 recovered, and none were lost.</p>
+    <p class='meta'>n8n workflow · 108 ms per run</p>
+    <div class='links'><a href='https://github.com/eslamkaram-eg/webhook-sink'>See the workflow</a></div>
   </div>
-
-  <div class="card">
-    <div class="kicker">Python · Data cleanup</div>
+  <div class='card'>
+    <div class='kicker'>Data cleanup</div>
     <h3>Customer sheet cleanup, with a count of every fault fixed</h3>
     <p><b>Input:</b> 2,340 rows where the same customer appears twice, phone numbers arrive in four formats and dates in three.<br>
     <b>What it does:</b> one phone format, corrected email addresses, converted dates, duplicates removed, and a counter for each kind of fault.<br>
     <b>Output:</b> a clean sheet and a report that proves what was changed.</p>
-    <pre>rows_in 2340 · rows_out 2000 · duplicates_removed 340
-phones fixed 1978 · emails 122 · dates 1130 · bad 0
-time 0.049s</pre>
-    <p class="meta">Python · JSON and HTML report</p>
-    <div class="links"><a href="https://github.com/eslamkaram-eg/sheet-doctor">Source</a></div>
+    <p>2,340 rows in, 2,000 out, 340 duplicates removed. 1,978 phone numbers fixed, 122 email addresses, 1,130 dates, and none left in a bad format. The run took 0.049 seconds.</p>
+    <p class='meta'>Report in two formats</p>
+    <div class='links'><a href='https://github.com/eslamkaram-eg/sheet-doctor'>See the workflow</a></div>
   </div>
-
-  <div class="card">
-    <div class="kicker">n8n · Content</div>
+  <div class='card'>
+    <div class='kicker'>n8n · Content</div>
     <h3>Lead radar: from a crowded feed to a short list</h3>
     <p><b>Input:</b> a public job feed.<br>
-    <b>What it does:</b> twelve nodes: schedule, fetch, expand topics, strip HTML, drop anything already seen, score, sort, summarise.<br>
+    <b>What it does:</b> twelve steps: schedule, fetch, expand the topics, clean the text, drop anything already seen, score, sort, summarise.<br>
     <b>Output:</b> a ranked summary and a CSV.</p>
-    <pre>Scanned 13 live topics · new after de-dupe 13 · shown 6</pre>
-    <p class="meta">n8n workflow + a script that repeats the logic</p>
-    <div class="links"><a href="https://github.com/eslamkaram-eg/lead-radar">Source</a></div>
+    <p>One live run scanned 13 topics, all 13 were new after de-duplication, and 6 were shown in the summary.</p>
+    <p class='meta'>n8n workflow · one run</p>
+    <div class='links'><a href='https://github.com/eslamkaram-eg/lead-radar'>See the workflow</a></div>
   </div>
-
-  <div class="card">
-    <div class="kicker">Web · Walkthrough</div>
+  <div class='card'>
+    <div class='kicker'>Walkthrough</div>
     <h3>Shipping order automation, step by step</h3>
     <p><b>Input:</b> an order with a customer, a product and a weight.<br>
     <b>What it does:</b> a page that runs the automation one step at a time and stops at the duplicate and at the failure, so the decision at each step is visible instead of hidden inside a black box.<br>
     <b>Output:</b> one page that opens in a browser with nothing installed.</p>
-    <p class="meta">One page · JavaScript · no server</p>
-    <div class="links"><a href="https://eslamkaram-eg.github.io/automation-demo/">Open the demo</a></div>
+    <p class='meta'>One page · opens in the browser · nothing to install</p>
+    <div class='links'><a href='https://eslamkaram-eg.github.io/automation-demo/'>Open the walkthrough</a></div>
   </div>
 </div>
-
-
 <h2>Case study</h2>
-<div class="card">
-  <div class="kicker">Case study · Invoice email to journal entry</div>
+<div class='card'>
+  <div class='kicker'>Case study · Invoice email to journal entry</div>
   <h3>From an invoice in the inbox to a balanced entry in the ledger</h3>
   <p><b>Problem:</b> invoices arrive by email and someone retypes them into the books. Every retype is a chance to post a wrong amount, a wrong account, or the same invoice twice, and nobody notices until the month does not close.</p>
-  <p><b>The flow:</b> five steps, the same ones an n8n workflow would run: read the invoice email, extract the fields, validate them, post a balanced journal entry into the Excel control workbook, and log every rejection. Nothing is typed by hand, and a rejected invoice never reaches the journal.</p>
-  <p><b>Validation before anything is posted:</b> net plus VAT must equal the invoice total; the category must map to a real account in the chart of accounts; the invoice date must fall inside the posting period; the invoice number must not have been posted before; the currency must be one the model handles. After posting, every SUMIFS range grows with the new row, so nothing is left outside the totals.</p>
-  <p class="meta">PDF · 5 validation rules · journal totals and difference cell kept at zero</p>
-  <div class="links"><a href="https://eslamkaram-eg.github.io/work-samples/invoice-intake-case-study.pdf">Download the case study (PDF)</a></div>
+  <p><b>The flow:</b> five steps: read the invoice email, take out the fields, check them, post a balanced journal entry into the Excel control workbook, and log every rejection. Nothing is typed by hand, and a rejected invoice never reaches the journal.</p>
+  <p><b>Checking before anything is posted:</b> net plus VAT must equal the invoice total; the category must map to a real account in the chart of accounts; the invoice date must fall inside the posting period; the invoice number must not have been posted before; the currency must be one the workbook handles. After posting, every total range grows with the new row, so nothing is left outside the totals.</p>
+  <p class='meta'>PDF · 5 checks · journal totals and the difference cell kept at zero</p>
+  <div class='links'><a href='https://eslamkaram-eg.github.io/work-samples/invoice-intake-case-study.pdf'>Download the case study (PDF)</a></div>
 </div>
-
 <h2>How the workflows are checked</h2>
-<div class="offer">
+<div class='offer'>
   <ul>
-    <li><b>The workflow and the code are tested against each other.</b> The reminder rules exist twice: once as an n8n Code node and once as a Node script. A test feeds both the same CSV and fails if the messages differ.</li>
-    <li><b>Every run reports its own numbers.</b> Rows in, rows out, duplicates removed, retries, recoveries and losses, and how long it took.</li>
-    <li><b>Failure is part of the test.</b> The webhook sink is run against a downstream service that fails on purpose, because a workflow that has never been run while something was broken has not been tested.</li>
+    <li><b>Every rule is proven twice.</b> Each rule has a case that must pass and a case that must be rejected, so a rule that stops working shows up immediately instead of quietly passing everything.</li>
+    <li><b>Every run reports its own numbers.</b> Rows in, rows out, duplicates removed, retries, recoveries, losses, and how long it took.</li>
+    <li><b>Failure is part of the test.</b> The webhook sink is run against a service that fails on purpose, because a workflow that has never been run while something was broken has not been tested.</li>
   </ul>
 </div>
-
 </main>
 <footer>
   <div class="wrap">
